@@ -481,7 +481,7 @@ const TALKS = [
     sheets:[{img:'img/ws-dojo.webp',pdf:'files/dojo-worksheet.pdf',label:'当日のワークシート「今日の現在地。」'}] }
 ];
 
-const FIELDS=['公民館・社会教育','スマホ講座','AI活用','クリエイティブ','マーケティング','LP制作','ブランディング','DX','業務効率化','経営'];
+const FIELDS=['デザイン','公民館・社会教育','スマホ講座','AI活用','クリエイティブ','マーケティング','LP制作','ブランディング','DX','業務効率化','経営'];
 document.getElementById('mq').innerHTML=[...FIELDS,...FIELDS,...FIELDS,...FIELDS].map(f=>`<span>${f}</span>`).join('');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

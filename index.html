@@ -778,7 +778,7 @@ addEventListener('popstate',syncRoute);
 if(preview) requestAnimationFrame(()=>{syncRoute();});
 
 // Fan out the deck once, after the carousel has positioned its cards.
-if(!reduce && !preview && !location.hash && Element.prototype.animate){
+if(!reduce && !preview && !location.hash && !new URLSearchParams(location.search).has("sent") && Element.prototype.animate){
   const opening=[], events=['pointerdown','wheel','keydown','resize','scroll'];
   let stopped=false;
   function finishOpening(){
@@ -814,6 +814,14 @@ if(!reduce && !preview && !location.hash && Element.prototype.animate){
     nextAt=performance.now()+2300+AUTO_MS;
     setTimeout(finishOpening,2300);
   });
+}
+</script>
+<script>
+if(new URLSearchParams(location.search).get('sent')==='1'){
+ const url=new URL(location.href);url.searchParams.delete('sent');history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+ const notice=document.createElement('div');notice.setAttribute('role','status');notice.textContent='ご相談を受け付けました。ありがとうございます。';
+ notice.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:1000;background:#121212;color:#D7FC4E;padding:16px 24px;text-align:center;font-size:14px;max-width:calc(100% - 32px);width:max-content;box-shadow:0 4px 20px #0003';
+ document.body.appendChild(notice);setTimeout(()=>notice.remove(),6000);
 }
 </script>
 </body>

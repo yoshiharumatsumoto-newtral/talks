@@ -41,6 +41,25 @@ jobs:
                 assert.equal(errors.length,0,errors.join('\n'));
                 console.log(engine.name(),viewport.width,slug,'PASS');
               }
+              await page.goto(root);
+              await page.locator('#play').click();
+              await page.locator('#detail.on').waitFor();
+              const detailUrl=page.url();
+              assert.ok(slugs.some(slug=>detailUrl===root+slug+'/'));
+              await page.goBack();
+              await page.locator('#detail.on').waitFor({state:'hidden'});
+              await page.goForward();
+              await page.locator('#detail.on').waitFor();
+              assert.equal(page.url(),detailUrl);
+              const images=await page.locator('#detail img').evaluateAll(imgs=>imgs.map(i=>i.src));
+              for(const url of new Set(images)){
+                if(url.startsWith(root)) assert.equal((await page.request.get(url)).status(),200,url);
+              }
+              await page.locator('#detail [data-close][data-talk]').last().click();
+              await page.locator('#detail.on').waitFor({state:'hidden'});
+              assert.equal(page.url(),root);
+              assert.ok(await page.locator('.chosen').isVisible());
+              assert.equal(errors.length,0,errors.join('\\n'));
               await page.close();
             }
             await browser.close();

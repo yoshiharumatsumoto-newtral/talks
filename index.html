@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>やってみたいを、カタチに｜松本寿治 講師実績 SPEAKER PORTFOLIO — NEWTRAL.</title>
+<meta name="description" content="公民館・社会教育、AI活用・DX、事業づくり。地域と事業のアイデアが動き出す講演・研修。株式会社Newtral. 松本寿治">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800&family=Noto+Sans+JP:wght@300;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E3%82%84%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F%E3%81%84%E3%82%AB%E3%82%BF%E3%83%81%E3%81%AB&display=block" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F1EC; --sheet:#F8F7F2; --ink:#121212; --muted:#6A6964; --lime:#D7FC4E; --orange:#FF5A1F;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --H:min(38vh,24vw); --cy:49%;
+  --sans:"Inter Tight","Noto Sans JP",system-ui,sans-serif; --ja:"Noto Sans JP",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.lbl{font-family:var(--sans);font-weight:600;font-size:10.5px;line-height:1;letter-spacing:.14em;text-transform:uppercase}
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- hero / shelf ---------- */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;user-select:none}
+.top{position:fixed;top:0;left:0;right:0;height:76px;padding:0 36px;display:flex;justify-content:space-between;align-items:center;z-index:30}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none}
+.brand i{width:40px;height:1px;background:var(--ink)}
+.navr{display:flex;gap:34px;align-items:center}
+.navr a{text-decoration:none}
+.navr .cta{background:var(--ink);color:var(--lime);padding:9px 14px;border-radius:999px}
+.catch{position:absolute;z-index:25;left:0;right:0;top:calc(var(--cy) - var(--H)/2 - 50px - 1.6vh);transform:translateY(-100%);text-align:center;pointer-events:none}
+.catch .en{display:block;font-family:"Inter Tight",sans-serif;font-weight:600;font-size:12px;letter-spacing:.32em;color:var(--muted);margin-bottom:12px}
+.catch h1{margin:0;font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(26px,min(4.4vh,3.4vw),52px);line-height:1.2;letter-spacing:.02em;color:var(--ink)}
+.catch h1 .m{background:linear-gradient(transparent 58%,var(--lime) 58% 92%,transparent 92%)}
+.floor{position:absolute;left:50%;transform:translateX(-50%);z-index:5;top:calc(var(--cy) + var(--H)*.47);width:min(96vw,calc(var(--H)*3.6));height:calc(var(--H)*.26);
+  background:radial-gradient(50% 50% at 50% 40%,rgba(40,32,20,.28),rgba(40,32,20,.09) 55%,transparent 72%);pointer-events:none}
+.shelf{position:absolute;left:0;right:0;z-index:10;top:calc(var(--cy) - var(--H)/2 - 50px);height:calc(var(--H) + 100px);perspective:1400px;perspective-origin:50% 50%;touch-action:pan-y;cursor:grab}
+.shelf.drag{cursor:grabbing}
+.stage{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.card{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;width:var(--W);height:var(--Hp);left:calc(var(--W)*-.5);top:calc(var(--Hp)*-.5);border-radius:6px;overflow:hidden;background:#ddd;box-shadow:0 30px 60px -30px rgba(20,16,10,.55);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.face::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--shade,0);pointer-events:none}
+.gen{position:absolute;inset:0;padding:5%;display:flex;flex-direction:column;justify-content:space-between}
+.gen .h{display:flex;justify-content:space-between;font-family:var(--sans);font-weight:600;font-size:calc(var(--Hp)*.045);letter-spacing:.14em}
+.gen .big{font-family:var(--sans);font-weight:800;font-size:calc(var(--Hp)*.58);line-height:.8;letter-spacing:-.06em}
+.gen .big small{font-size:.3em;margin-left:.05em;letter-spacing:0}
+.gen .t{font-family:var(--ja);font-weight:900;font-size:calc(var(--Hp)*.13);line-height:1.2}
+.gen .t small{display:block;font-family:var(--ja);font-weight:700;font-size:.38em;margin-top:.6em}
+.tag{position:absolute;left:10px;top:10px;font-family:var(--sans);font-weight:600;font-size:10px;letter-spacing:.14em;background:var(--ink);color:var(--lime);padding:5px 8px;border-radius:999px;opacity:var(--tag,0)}
+.play{position:absolute;z-index:20;width:42px;height:42px;border-radius:50%;border:1px solid var(--ink);background:rgba(215,252,78,.92);display:grid;place-items:center;transform:scale(0);transition:none;pointer-events:none}
+.play svg{width:12px;height:12px;margin-left:2px}
+.caption{position:absolute;left:50%;transform:translateX(-50%);z-index:20;top:calc(var(--cy) + var(--H)/2 + 4.2vh);display:grid;justify-items:center;gap:10px;text-align:center}
+.mask{overflow:hidden;width:min(84vw,680px);position:relative;display:grid}
+.mask>span{grid-area:1/1;display:block}
+.c-title{font-family:var(--ja);font-weight:900;font-size:clamp(22px,2.3vw,34px);letter-spacing:-.02em;line-height:1.25;text-wrap:balance;word-break:auto-phrase}
+.c-sub{font-size:9.5px;letter-spacing:.24em}
+.c-rule{width:18px;height:1px;background:var(--ink)}
+.c-meta{font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.08em}
+.arrow{position:absolute;z-index:21;top:calc(var(--cy) + var(--H)/2 + 4.2vh);width:44px;height:44px;display:grid;place-items:center}
+.arrow svg{width:24px;height:12px;stroke:var(--ink);stroke-width:1.2;fill:none}
+.arrow.p{left:calc(50% - min(24vw,330px) - 22px)}.arrow.n{left:calc(50% + min(24vw,330px) - 22px)}
+.tl{position:absolute;left:36px;right:36px;bottom:64px;height:40px;z-index:20}
+.tl .ln{position:absolute;left:0;right:0;top:12px;height:1px;background:var(--ink);opacity:.75}
+.tl .tk{position:absolute;top:12px;width:1px;background:var(--ink)}
+.tl .yl{position:absolute;top:28px;font-family:var(--sans);font-weight:500;font-size:9.5px;transform:translateX(-50%)}
+.tl .dot{position:absolute;top:8px;width:9px;height:9px;border-radius:50%;background:var(--lime);border:1.5px solid var(--ink);margin-left:-4.5px}
+.tl .hit{position:absolute;inset:-10px 0;cursor:pointer}
+.hint{position:absolute;left:36px;bottom:24px;z-index:20;display:flex;gap:18px;color:var(--muted);align-items:center}
+#auto{color:var(--ink)}#auto[aria-pressed=false]{color:var(--muted)}
+.scrolldown{position:absolute;right:36px;bottom:24px;z-index:20;text-decoration:none}
+
+/* ---------- detail sheet ---------- */
+.detail{position:fixed;inset:0;z-index:60;background:var(--sheet);display:none;overflow:auto}
+.detail.on{display:block}
+.d-close{position:fixed;left:36px;top:28px;z-index:2;display:inline-flex;align-items:center;height:28px;padding:0 10px;border:1px solid var(--ink);background:var(--sheet)}
+.d-brand{position:fixed;right:36px;top:36px;z-index:2}
+.d-grid{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:4vw;padding:110px 6vw 56px 7vw;align-items:center}
+.d-left{display:grid;gap:18px;max-width:600px}
+.d-left .mask{width:auto}
+.d-left .mask>*{display:block}
+.d-left .mask>.d-stats{display:grid}.d-left .mask>.d-kw,.d-left .mask>.d-btns{display:flex}
+.d-sub{font-size:10.5px;letter-spacing:.2em}
+.d-title{font-family:var(--ja);font-weight:900;font-size:clamp(30px,3.6vw,56px);line-height:1.18;letter-spacing:-.03em;text-wrap:balance;word-break:auto-phrase}
+.d-meta{font-family:var(--ja);font-size:13px;color:var(--muted);line-height:1.8}
+.d-copy{font-family:var(--ja);font-weight:700;font-size:clamp(17px,1.5vw,21px);line-height:1.7}
+.d-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.d-stats div{border-top:1.5px solid var(--ink);padding-top:10px}
+.d-stats b{display:block;font-family:var(--sans);font-weight:800;font-size:clamp(36px,3.4vw,56px);line-height:.9;letter-spacing:-.04em}
+.d-stats b small{font-size:.38em;margin-left:.06em;letter-spacing:0}
+.d-stats span{display:block;font-family:var(--ja);font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.d-kw{display:flex;flex-wrap:wrap;gap:8px}
+.d-kw span{font-family:var(--ja);font-weight:700;font-size:13px;background:var(--lime);padding:7px 12px;border-radius:999px}
+.d-voice{font-family:var(--ja);font-size:15px;line-height:1.85;border-left:3px solid var(--lime);padding-left:14px}
+.d-voices{display:grid;gap:10px}.d-left .mask>.d-voices{display:grid}
+.d-voices.many .d-voice{font-size:13px;line-height:1.7}
+.d-more{display:grid;gap:10px}.d-more[open]{gap:10px}.d-more>*{margin-top:10px}
+.d-more summary{cursor:pointer;list-style:none;font-family:var(--sans);font-size:11px;letter-spacing:.12em;font-weight:600;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(18,18,18,.2);border-radius:999px;padding:7px 14px;width:max-content}
+.d-more summary::-webkit-details-marker{display:none}.d-more summary::after{content:'＋'}.d-more[open] summary::after{content:'－'}
+.d-vnote{display:block;font-size:11px;color:var(--muted)}
+.d-voices .d-voice{font-size:14px;line-height:1.75}
+.d-btns{display:flex;flex-wrap:wrap;gap:10px}
+.d-episode{border-left:3px solid #c1e62c;padding-left:15px}
+.d-episode b{font-size:11px;letter-spacing:.16em}
+.d-episode p{margin:6px 0 0;font:500 14px/1.85 var(--ja)}
+.d-notes{display:grid;border-top:1px solid rgba(18,18,18,.15)}.d-left .mask>.d-notes{display:grid}
+.d-notes b{font-size:10.5px;letter-spacing:.16em;padding:12px 0 6px;color:var(--muted)}
+.d-notes a{display:grid;grid-template-columns:44px 1fr 18px;align-items:baseline;gap:8px;padding:11px 0;border-bottom:1px solid rgba(18,18,18,.12);text-decoration:none;color:var(--ink);font-family:var(--ja);font-size:14px;font-weight:700;line-height:1.5;transition:padding .25s,background .25s}
+.d-notes a span{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+.d-notes a i{font-style:normal;font-size:12px;color:var(--muted)}
+@media (hover:hover){.d-notes a:hover{padding-left:8px;background:rgba(215,252,78,.35)}}
+.d-sheets{display:flex;flex-wrap:wrap;gap:14px}
+.d-left .mask>.d-sheets{display:flex}
+.sheet{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:#fff;border:1px solid rgba(18,18,18,.14);border-radius:8px;padding:10px 16px 10px 10px;transition:transform .25s,box-shadow .25s}
+.sheet:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.1)}
+.sheet img{height:132px;width:auto;max-width:190px;border:1px solid rgba(18,18,18,.1);border-radius:3px;display:block}
+.sheet b{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.2em;font-weight:600;margin-bottom:6px}
+.sheet span{font-family:var(--ja);font-size:14px;font-weight:700;line-height:1.5}
+.sheet small{display:block;font-size:11px;color:var(--muted);margin-top:4px;font-weight:500}
+
+.btn{display:inline-flex;align-items:center;height:44px;padding:0 18px;border:1px solid var(--ink);text-decoration:none}
+.btn.fill{background:var(--ink);color:var(--lime)}
+.d-right{display:grid;gap:12px}
+.d-right svg{width:100%;height:auto;border-radius:6px;background:#E6E4DD}
+.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.thumbs button{aspect-ratio:16/9;border-radius:4px;overflow:hidden;outline:2px solid transparent;outline-offset:2px}
+.thumbs button[aria-current=true]{outline-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---------- below ---------- */
+.marquee{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);overflow:hidden;white-space:nowrap}
+.marquee .tr{display:inline-flex;gap:56px;padding:22px 0;animation:mq 42s linear infinite;font-family:var(--ja);font-weight:300;font-size:clamp(22px,2.8vw,40px);letter-spacing:.02em}
+@keyframes mq{to{transform:translateX(calc(-50% - 28px))}}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:clamp(64px,8vw,120px) 36px 0}
+.menu article{border-top:1.5px solid var(--ink);padding-top:18px}
+.menu h3{font-family:var(--ja);font-weight:900;font-size:clamp(22px,2.2vw,30px);line-height:1.35;margin-top:14px}
+.menu p{font-family:var(--ja);font-size:14px;color:var(--muted);line-height:1.8;margin-top:10px}
+.who{width:calc(100% - 72px);margin:clamp(48px,5vw,76px) auto 0;border-top:1.5px solid var(--ink);padding-top:clamp(32px,3vw,48px);align-items:start}
+.who h2{font:900 clamp(40px,4vw,60px)/1.21 var(--ja);letter-spacing:-.045em;margin-top:30px}
+.who .lbl{display:block;line-height:1.6}
+.who mark{color:inherit;background:linear-gradient(transparent 66%,var(--lime) 66%)}
+.bio{min-width:0}
+.speaker{display:flex;align-items:center;gap:18px}
+.speaker img{width:68px;height:68px;border-radius:50%;object-fit:cover}
+.speaker h3{font:900 24px/1.35 var(--ja)}
+.speaker p{font:500 13px/1.7 var(--ja);color:var(--muted);margin-top:4px}
+.bio>p,.career p{font:500 15px/1.75 var(--ja);margin-top:18px;max-width:23em;line-break:strict}
+@media(max-width:767px){.who{width:calc(100% - 32px);padding-top:32px}.bio{grid-column:auto}.speaker img{width:68px;height:68px}.who h2{font-size:30px;margin-top:16px}.bio>p,.career p{font-size:14px}.speaker h3{font-size:21px}}
+.foot{margin-top:clamp(32px,3vw,48px);background:var(--ink);color:var(--paper);padding:56px 36px 0;overflow:hidden}
+.foot .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.foot h2{font-family:var(--ja);font-weight:900;font-size:clamp(28px,3.6vw,52px);line-height:1.3}
+.foot .btn{border-color:var(--lime);background:var(--lime);color:var(--ink);height:56px;padding:0 26px;font-family:var(--ja);font-weight:900;font-size:16px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:40px;max-width:980px}
+.form label{display:grid;gap:8px}.form .wide{grid-column:1/-1}
+.form .lbl{color:#B9B8B2}
+.form input,.form textarea{font:inherit;font-family:var(--ja);font-size:16px;color:var(--paper);background:transparent;border:0;border-bottom:1.5px solid #5A5A56;padding:10px 0;outline:none;resize:vertical}
+.form input:focus,.form textarea:focus{border-bottom-color:var(--lime)}
+.form ::placeholder{color:#6F6E69}
+.sendrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.sendrow small{font-family:var(--ja);font-size:12px;color:#8C8B86}
+.send{border-color:var(--lime);background:var(--lime);color:var(--ink);height:56px;padding:0 28px;font-family:var(--ja);font-weight:900;font-size:16px;cursor:pointer}
+.send:hover{background:var(--paper)}
+@media (max-width:767px){.form{grid-template-columns:1fr}}
+.giant{font-family:var(--ja);font-weight:900;font-size:clamp(110px,22vw,340px);line-height:.78;letter-spacing:-.06em;color:var(--lime);white-space:nowrap;margin-top:60px;transform:translateY(9%)}
+.copy{display:flex;justify-content:space-between;padding:16px 0;color:#8C8B86;position:relative;background:var(--ink)}
+
+@media (max-width:767px){
+  :root{--H:min(50vw,28svh);--cy:47%}
+  .top{height:60px;padding:0 16px}.brand .hide,.navr .hide{display:none}.brand i{width:22px}
+  .catch .en{font-size:10px;letter-spacing:.22em;margin-bottom:8px}.catch h1{font-size:clamp(20px,5.6vw,26px)}
+  .c-title{font-size:22px}
+  .arrow{top:calc(var(--cy) - 20px);width:40px;height:40px;border-radius:50%;background:rgba(242,241,236,.88);box-shadow:0 2px 10px rgba(0,0,0,.12)}.arrow svg{width:18px}.arrow.p{left:6px}.arrow.n{left:auto;right:6px}
+  .c-meta{display:block;line-height:1.6;padding:0 12px}
+  .tl{left:16px;right:16px;bottom:54px}.tl .yl:not(.q){display:none}
+  .hint{display:none}.scrolldown{right:16px}
+  .d-grid{grid-template-columns:1fr;padding:84px 20px 40px}.d-right{order:-1}.thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .d-close{left:16px;top:16px}.d-brand{display:none}
+  .menu{grid-template-columns:1fr;padding-left:16px;padding-right:16px}.who{grid-template-columns:1fr}
+  .foot{padding:44px 16px 0}
+}
+@media (max-width:767px){.sheet img{height:110px}.sheet{width:100%}}
+@media (max-width:767px) and (max-height:720px){.c-meta{display:none}}
+@media (prefers-reduced-motion:reduce){.marquee .tr{animation:none}}
+
+.navr .cta,.d-btns .fill{font:700 14px/1.4 var(--ja);letter-spacing:.02em;padding:13px 18px;height:auto}
+.d-btns .fill{background:var(--lime);color:var(--ink);border-color:transparent}
+.d-btns .fill:hover,.navr .cta:hover{background:white;color:var(--ink);border-color:var(--ink)}
+.who,.inquiry{max-width:1340px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:6vw}
+.inquiry{margin:auto;padding:24px 0 72px}
+.foot .copy{max-width:1340px;margin:auto}
+.invite h2{text-indent:-.5em}
+@media(max-width:920px){.who{grid-template-columns:1fr;gap:32px}.who h2{font-size:clamp(36px,9vw,58px)}}
+.invite .lbl{color:var(--lime);line-height:1.6}
+.invite h2{font-size:clamp(40px,4.7vw,74px);letter-spacing:-.045em;line-height:1.21;margin:30px 0}
+.invite em{color:var(--lime);font-style:normal}
+.invite p:not(.lbl){font:500 15px/1.9 var(--ja);max-width:29em;margin-top:16px}
+.invite .sign span{font-size:12px;color:#bebdb7}
+.inquiry .form{margin:0;align-content:start;min-width:0}
+.intro strong{font-size:21px}
+.intro p,.chosen{font-size:14px;line-height:1.75;color:#ccc;margin-top:8px}
+.chosen:not([hidden]){display:flex;justify-content:space-between;align-items:center;background:#272922;padding:12px 16px;border-left:3px solid var(--lime);gap:10px}
+.chosen strong{color:var(--lime)}
+.chosen button{white-space:nowrap;padding:8px}
+.form .lbl{font-size:13px;letter-spacing:.02em;line-height:1.4;color:#eee}
+.form label,.form input,.form textarea{min-width:0;width:100%}
+.form textarea{line-height:1.6}
+.form ::placeholder,.sendrow small{color:#aaa}
+.sendrow{gap:10px}
+.foot .send{width:100%;display:flex;justify-content:space-between}
+.foot .send:hover{background:white}
+.foot .copy{border-top:1px solid #555;color:#bbb;padding:22px 0}
+@media(max-width:920px){.inquiry{grid-template-columns:1fr;gap:32px;padding:0 0 40px}.invite h2{font-size:clamp(36px,9vw,58px)}.invite p:not(.lbl){max-width:100%}.navr .cta{font-size:12px;padding:12px 10px;white-space:nowrap}.intro{border-top:1px solid #555;padding-top:24px}}
+@media(max-width:350px){.bio>p br,.career br{display:none}}
+.career{margin-top:6px}
+.career summary{display:flex;align-items:center;gap:9px;min-height:44px;width:fit-content;cursor:pointer;list-style:none;font:700 14px/1.5 var(--ja)}
+.career summary::-webkit-details-marker{display:none}
+.career summary::before{content:"+";display:grid;place-items:center;background:var(--lime);width:23px;height:23px;border-radius:50%;font:600 18px/1 var(--sans)}
+.career[open] summary::before{content:"−"}
+.career:not([open]) summary span:last-child,.career[open] summary span:first-child{display:none}
+.career summary:hover span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:920px){.who{gap:20px}.who h2{font-size:clamp(32px,7vw,46px);margin-top:14px}}
+html{scroll-padding-top:76px}
+.top{background:rgba(242,241,236,.96);border-bottom:1px solid rgb(18 18 18 / 10%)}
+.detail-nav{position:fixed;z-index:3;top:0;right:36px;height:76px}
+.detail.on::before{content:"";position:fixed;z-index:1;inset:0 0 auto;height:76px;background:var(--sheet);pointer-events:none}
+@media(max-width:767px){
+  html{scroll-padding-top:60px}
+  .detail-nav{right:16px;height:60px}
+  .detail.on::before{height:60px}
+  .navr .cta{white-space:nowrap}
+}
+@media(max-width:370px){.brand i{display:none}.d-close{font-size:9px;letter-spacing:.03em;padding:0 5px}}
+.who{padding-top:0;--space:clamp(30px,3vw,46px)}
+.who+.foot{margin-top:0}
+.who .portrait{position:relative;min-height:calc(var(--space) + 286px);padding-top:var(--space);isolation:isolate;background:var(--paper)}
+.who .portrait img{position:absolute;bottom:0;right:0;width:49%;max-width:240px;height:auto;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.12);z-index:-1}
+.who h2{font-size:clamp(32px,3.35vw,51px);margin-top:24px;line-height:1.32}
+@media(min-width:921px){.who .portrait img{bottom:auto;top:calc(var(--space) + 4px);transform:translateY(-12.5%)}}
+.who .bio{padding:var(--space) 0 24px}
+.bio h3{display:flex;align-items:baseline;gap:16px;font:900 26px/1.25 var(--ja)}
+.bio h3 span{font:600 10px/1.3 var(--sans);letter-spacing:.15em;color:var(--muted)}
+.bio .role{font:500 13px/1.6 var(--ja);margin-top:5px}
+.bio .fields{margin-top:19px;font:700 14px/1.6 var(--ja)}
+.bio>p{max-width:30em;margin-top:8px}
+@media(max-width:920px){
+ .who{gap:0}
+ .who .portrait{min-height:clamp(158px,37vw,210px);padding-top:23px;border-bottom:1px solid #12121236}
+ .who .portrait img{right:0;width:min(41%,208px)}
+ .who h2{font-size:clamp(26px,7.6vw,42px);margin-top:15px}
+ .who .bio{padding:20px 0}
+ .bio h3{font-size:22px;gap:12px}
+ .bio h3 span{font-size:9px}
+ .bio .fields{font-size:13px;margin-top:14px}
+}
+@media(max-width:370px){.bio>p br{display:none}.bio .fields{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<section class="hero" id="top" aria-label="講師実績">
+  <header class="top">
+    <a class="brand lbl" href="#top">NEWTRAL.<i></i><span class="hide">SPEAKER PORTFOLIO</span></a>
+    <nav class="navr lbl"><a class="hide" href="#menu">MENU</a><a class="cta" href="#contact">講演・研修の相談 ↗</a></nav>
+  </header>
+  <div class="catch"><span class="en">YOSHIHARU MATSUMOTO — TALKS &amp; WORKSHOPS</span><h1>やってみたいを、<span class="m">カタチ</span>に</h1></div>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="shelf" id="shelf"><div class="stage" id="stage"></div></div>
+  <div class="play" id="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M1 0l11 6-11 6z" fill="#121212"/></svg></div>
+  <button class="arrow p" id="prev" aria-label="前の講演"><svg viewBox="0 0 25 12"><path d="M6 1L1 6l5 5M1 6h23"/></svg></button>
+  <button class="arrow n" id="next" aria-label="次の講演"><svg viewBox="0 0 25 12"><path d="M19 1l5 5-5 5M24 6H1"/></svg></button>
+  <div class="caption" aria-live="polite">
+    <div class="mask"><span class="c-sub lbl" id="cSub"></span></div>
+    <div class="mask"><span class="c-title" id="cTitle"></span></div>
+    <div class="c-rule"></div>
+    <div class="mask"><span class="c-meta" id="cMeta"></span></div>
+  </div>
+  <div class="tl" id="tl"><div class="ln"></div><div class="dot" id="dot"></div><div class="hit" id="tlhit"></div></div>
+  <div class="hint lbl"><button class="lbl" id="auto" aria-pressed="true">AUTO ●</button><span>DRAG / ← →</span><span>CLICK THE SLIDE</span></div>
+  <a class="scrolldown lbl" href="#menu">SCROLL ↓</a>
+</section>
+
+<div id="topics" class="marquee" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<section class="menu" id="menu" aria-label="講演テーマ">
+  <article><p class="lbl">01 / AI &amp; DX</p><h3>AI活用・DX</h3><p>初めて触る人も、ひとつ成果物を持ち帰る。業種に合わせたハンズオン。</p></article>
+  <article><p class="lbl">02 / BUSINESS</p><h3>事業づくり・ブランディング</h3><p>つくる前に、見せて確かめる。LP・デザインで仮説を検証する。</p></article>
+  <article><p class="lbl">03 / COMMUNITY</p><h3>公民館・社会教育</h3><p>住民の声を聴き、アイデアを小さくカタチにする。公民館が地域に必要とされる場になるまで。</p></article>
+</section>
+
+
+
+<footer class="foot" id="contact">
+  <div class="inquiry">
+  <div class="invite">
+    <p class="lbl">TALKS &amp; WORKSHOPS　／　講演・研修のご相談</p>
+    <h2>「うちでも<br>やってみたい」<br><em>から、一緒に。</em></h2>
+    <p>「会員同士で教え合える研修にしたい」<br>「AIが初めての人も楽しめるかな？」</p>
+    <p>どんな方が集まるのか、まずはそこから聞かせてください。参加者に何を持ち帰ってほしいか、一緒に考えて企画を組み立てます。</p>
+    <p class="sign">松本 寿治　<span>株式会社 Newtral. 代表</span></p>
+  </div>
+  <form class="form" action="https://formsubmit.co/yoshiharu_matsumoto@matsumotokousakusyo.com" method="POST">
+    <input type="hidden" name="_subject" value="【講演・研修のご相談】Webサイトから">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://yoshiharumatsumoto-newtral.github.io/talks/thanks.html">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <div class="wide intro"><strong>講演・研修の相談フォーム</strong><p>日程・人数・予算は未定でも大丈夫です。<br>送信後、松本からご連絡します。開催の確定はご相談のあとです。</p></div>
+    <div class="wide chosen" hidden><div>参考にしたい実績<br><strong></strong></div><button type="button">外す ×</button></div>
+    <input type="hidden" name="参考にしたい実績" disabled>
+    <label><span class="lbl">お名前 *</span><input name="お名前" required autocomplete="name"></label>
+    <label><span class="lbl">連絡先（メールまたは電話） *</span><input name="連絡先" required autocomplete="email"></label>
+    <label class="wide"><span class="lbl">所属・主催団体</span><input name="所属・主催団体" placeholder="例：〇〇商工会議所／〇〇市教育委員会" autocomplete="organization"></label>
+    <label class="wide"><span class="lbl">ご相談内容（任意）</span><textarea name="ご相談内容" rows="3" placeholder="例：商工会の会員向けに、仕事でAIを使ってみる研修を開きたいです。費用の目安も教えてください。"></textarea></label>
+    <div class="wide sendrow"><button class="btn send" type="submit">相談内容を送る →</button><small>送信内容は講師へのご連絡のみに使用します。</small></div>
+  </form>
+  </div>
+  <div class="copy lbl"><span>© NEWTRAL. INC.</span><a href="#top">ページの先頭へ ↑</a></div>
+</footer>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <button class="d-close lbl" id="dClose">CLOSE / 閉じる</button>
+  <nav class="navr detail-nav"><a class="cta" href="#contact" data-close>講演・研修の相談 ↗</a></nav>
+  <div class="d-grid">
+    <div class="d-left" id="dLeft"></div>
+    <div class="d-right"><svg id="poster" viewBox="0 0 1600 900" aria-hidden="true">
+      <defs>
+        <filter id="ink" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves="3" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="220" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <mask id="inkmask"><g filter="url(#ink)" id="blots"></g></mask>
+      </defs>
+      <g mask="url(#inkmask)" id="posterArt"></g>
+    </svg><div class="thumbs" id="thumbs"></div></div>
+  </div>
+</div>
+
+<script>
+const TALKS = [
+  { id:'machi', no:'01', date:'2025.08.08', y:2025, m:8, d:8, color:'#FFD66B', ink:'#121212',
+    host:'長野県 地域振興課', hostFull:'長野県 企画振興部 地域振興課',
+    title:'対話の力', sub:'デザインという手法で、地域とどう関わってきたか', field:'公民館・社会教育・クリエイティブ',
+    copy:'対話はデザインになる。デザインは対話を呼ぶ。', format:'講演＋対話', audience:'長野県まちむら寄り添いファシリテーター',
+    cover:'machi-01', slides:['machi-01','machi-02','machi-04','machi-05','machi-08','machi-09','machi-11','machi-12','machi-15','machi-16','machi-19','machi-21'],
+    stats:[['4','つ','投げかけた問い'],['3','つ','住民の声から生まれた事例'],['23','枚','講演スライド']],
+    kw:['なぜ対話なのか','聞いて、カタチにする','越境＋翻訳'],
+    notes:[['—','対話はデザインになる。デザインは対話を呼ぶ。','https://note.com/jinzablou/n/n5ca849353ebb']],
+  },
+  { id:'sss', no:'02', date:'2025.10.27', y:2025, m:10, d:27, color:'#2EC4B6', ink:'#121212',
+    host:'信州スタートアップステーション', hostFull:'信州スタートアップステーション　SSSセミナー',
+    title:'地域発 リアルな課題からつくるビジネスへの挑戦と成長', short:'リアルな課題からつくるビジネス', sub:'', field:'スタートアップ・経営',
+    copy:'リアルな課題は、確かに可能性がある。', format:'オンラインセミナー', audience:'起業・新規事業に関心のある方',
+    cover:'sss-01', slides:['sss-01','sss-03','sss-05','sss-06','sss-13','sss-20','sss-22','sss-23','sss-27','sss-28','sss-48','sss-60'],
+    stats:[['64','枚','講演スライド'],['5','つ','いまの事業モデルの型'],['3','つ','デザインへの期待']],
+    kw:['そこに住む視点','抽象度を上げる','稼げなければ続かない'],
+    notes:[['01','リアルな課題は確かに可能性がある','https://note.com/jinzablou/n/nd35c4a1ba8bb'],['02','都会から地域へ――“そこに住む視点”','https://note.com/jinzablou/n/n732f48307a7b'],['03','アイデアは抽象度を上げて、具体は最小で試す','https://note.com/jinzablou/n/n1d584132420c'],['04','結局は、すべて人と時間のデザイン','https://note.com/jinzablou/n/n5b2be0351947'],['05','仕組みの先にある変化――“わかっているのに動けない”を越えるために','https://note.com/jinzablou/n/n3824dbc5521a'],['06','変化は、内側からしか始まらない','https://note.com/jinzablou/n/ne1f965cfd23c']], },
+  { id:'nice', no:'03', date:'2025.12.16', y:2025, m:12, d:16, color:'#6E7BF2', ink:'#FFFFFF',
+    host:'NICE上田', hostFull:'長野県産業振興機構 上田センター（NICE上田）第3回 ビジネス・チャレンジ・フォーラム',
+    title:'自社リブランディング', sub:'"これから"のための ― カッコいい雇用と地域へつなぐローカルゼブラ戦略', field:'ブランディング・経営',
+    copy:'"これから"のために、自社の"らしさ"に気付く。', format:'講義＋対話ワーク／3時間', audience:'ビジネス・チャレンジ・フォーラム参加企業',
+    cover:'nice-19', slides:['nice-19','nice-01','nice-05','nice-06','nice-07','nice-10','nice-14','nice-16','nice-17','nice-20','nice-24','nice-33','nice-34'],
+    stats:[['16','名','4グループの対話ワーク'],['9','つ','自社らしさを見つける入り口'],['35','枚','講演スライド']],
+    kw:['らしさを言語化する','カッコいい雇用','ローカルゼブラ'],
+    sheets:[{img:'img/ws-nice.webp',pdf:'files/nice-worksheet.pdf',label:'当日のワークシート（現在→これから／内→外）'}] },
+  { id:'cci', no:'04', date:'2026.01.29', y:2026, m:1, d:29, color:'#FFFFFF', ink:'#121212',
+    host:'松本商工会議所', hostFull:'松本商工会議所',
+    title:'生成AIセミナー', sub:'全体講義＋3つの分科会ワーク', field:'AI活用・DX',
+    copy:'全員が、ひとつ持ち帰る。', format:'講義＋分科会／90分', audience:'松本地域の中小企業経営者・個人事業主',
+    episode:'生成AIの経験も、試してみたいことも違う約50人。みんなで楽しく学ぶにはどうしたらいいだろう。青年部の皆さんと何度も話し合い、事前アンケートをもとに、自由に行き来できる3つの分科会をつくりました。僕が担当した「事例・アイデア」の部屋では、気づけば参加者同士がスマホやパソコンを手に、仕事での使い方を教え合っていました。',
+    notes:[['—','みんなで生成AI勉強会やっときました','https://note.com/jinzablou/n/n72a0031f084d']],
+    cover:'cci-01', slides:['cci-01','cci-03','cci-05','cci-06','cci-09','cci-10','cci-11','cci-12','cci-13','cci-14','cci-17','cci-18'],
+    stats:[['85.7','%','「とても満足」＋「満足」（回答42名）'],['69','%','「明日から試すこと」を記入'],['59.5','%','すぐ使える成果物を持ち帰り']],
+    kw:['業務効率化','クリエイティブ','事例・アイデア'],
+    voices:['考える前にAIを使う意識','このようなAI勉強会は、OB交えて定期的に行ってもらえれば、時代の進化にも対応できていいと思います。','今回は大変ためになりました。新しい事を教えて下さい。'], voiceNote:'アンケートより' },
+  { id:'seiro', no:'05', date:'2026.02.18', y:2026, m:2, d:18, color:'#FF5A1F', ink:'#121212',
+    host:'聖籠町商工会青年部', hostFull:'聖籠町商工会青年部（JA青壮年部と合同）',
+    title:'生成AIセミナー', sub:'初めて触る人が、ひとつ成果物を持ち帰る', field:'AI活用・DX',
+    copy:'初めてでも、ひとつ持ち帰る。', format:'講義＋ハンズオン／60分', audience:'建設・農業・製造などの若手経営者',
+    episode:'セミナー直後の懇親会で、さっそくAIで中締めの挨拶を考えていた方が、僕のところへ相談に来ました。僕も少しお手伝い。その方が聖籠町の青年部の未来は日本の未来だと語ると、会場から拍手と歓声が。みんなの中にぼんやりあった思いが言葉になって、「そう思ってたのは、自分だけじゃなかった」と感じられた瞬間だったのかなと思います。',
+    cover:'seiro-01', slides:['seiro-01','seiro-02','seiro-03','seiro-04','seiro-05','seiro-07','seiro-08','seiro-14','seiro-15','seiro-25','seiro-34','seiro-35'],
+    stats:[['14','名','参加者（約6割が建設・建築系）'],['100','%','満足度（回答12名）'],['64','%','受講前のAI未経験率']],
+    kw:['採用・求人','業種別のヒント','プロンプトの型'],
+    notes:[['—','聖籠町で感じた「自分だけじゃない」感覚','https://note.com/jinzablou/n/ndc43d7302669']],
+    voices:['自分で調べるより1000倍早いのでとりあえずチャッピーを習慣にしたいと思います','ＡＩを少しずつ取り入れていこうと思います','ＡＩについて定期的に勉強会を開催したい'], voiceNote:'アンケートより' },
+  { id:'aichi', no:'06', date:'2026.11.11', y:2026, m:11, d:11, color:'#D7FC4E', ink:'#121212',
+    host:'愛知県教育委員会', hostFull:'愛知県教育委員会・愛知県公民館連合会・愛知県社会教育委員連絡協議会',
+    title:'地域に必要とされる公民館とするために', short:'地域に必要とされる公民館へ', sub:'長野県松川村公民館の事例から', field:'公民館・社会教育',
+    copy:'住民のアイデアを、カタチにする公民館へ。', format:'オンライン講義／90分', audience:'公民館職員・社会教育主事・行政職員など',
+    cover:'aichi-01', slides:['aichi-01','aichi-3','aichi-11','aichi-12','aichi-13','aichi-15','aichi-18','aichi-19','aichi-21','aichi-22','aichi-14','aichi-16'],
+    stats:[['96','%','「参考になった」以上（受講者25名）'],['40','%','「大変参考になった」'],['31','名','アンケート回答者']],
+    kw:['まずは話を聴く','小さくても形にしてみる','支えながら手放していく'],
+    voices:['アイデアは抽象度を上げないとおもしろくならないという考え方','学びは内容のみではなく、むしろ、関係性の構築のプロセスそのものに宿るのではないかということ。','経営者や議員などの肩書を持つ社会起業家の講師から、公民館職員以外の目線の社会教育・公民館の在り方を学ぶことができた。','自分の得意分野を活かすことができるとき、少しは自信をもって活動できるようになれそうです。','地域ごとに、さまざまな活動の仕方があり、人と人との関わりの中で、沢山の情報も得る事ができる。また、コミュニケーションも自然ととれるようになっていくこと。','「視覚的に伝わる見せ方」は、SNSに限らず大事な視点だと思いました。ポスター、配布物などにも活かしたい','役員の手ごろな講座メニューをやってもらうのではなく、やりたいことをやってみることから始めること。','実現できるかどうかよりも、まずは地域住民への話に耳を傾けること。','対話の大切さを知ったので、意識して関係性をつくっていきたいです。','価値観が異なる人との交流ができるよう、様々な関係性が生まれる開かれた場づくりを実践していきたい。','地域の方と直接会話するときには、これまでとは異なる視点で困っていること、やってみたいこと等をできるだけ多くの話を聞いて、取り入れられないかと考えながら会話しようと思いました。','地域活動の中で公民館はよく利用するので、今どのような使われ方をしているか、どのような人がよく訪れ、利用されているか、反対に今は関わりが少ない人たちはどういう属性にある方なのかといったことを観察したり関係する人たちに話を聞いたりしたい。そして、自分の地域の状況を知った上で、自分の活動と紐づけながら公民館という場の活用についていろんなアイデアを考えて実行していきたいです。','住民のアイデアを形にする。','場のつくり方について、新たな視点、概念をいただけたので、是非実践してみたいと思いました。','公民館の会議室の中だけにこだわらず、いろいろなスペースを活用してみること。','公民館職員として、市民と対話をする人になりたいと感じました。アンケートなどで市民の声を聞くだけではなく、直接市民が公民館に対してどう思っているか、どんな講座がやりたいのかなどを聞いて、公民館の運営に反映させていきたいです。'], voiceNote:'研修アンケートの自由記述より（抜粋）', voiceRaw:true },
+  { id:'dojo', no:'07', date:'2026.12.09', y:2026, m:12, d:9, color:'#121212', ink:'#D7FC4E',
+    host:'松本市 松本道場', hostFull:'松本市 産業振興部 商工課（運営：株式会社ATOMica）',
+    title:'MVP検証のためのLP制作', sub:'起業プログラム 上級コース 第2回', field:'マーケティング・AI活用・経営',
+    copy:'つくる前に、見せて確かめる。', format:'講義＋制作スタジオ＋個別相談／3時間', audience:'起業・新規事業に取り組む実践者',
+    cover:'dojo-01', slides:['dojo-01','dojo-04','dojo-05','dojo-07','dojo-10','dojo-13','dojo-15','dojo-21','dojo-25','dojo-29'],
+    link:'https://yoshiharumatsumoto-newtral.github.io/matsumoto-dojo-lp-demo/',
+    stats:[['4.6','','満足度（5点満点・回答5名）'],['4.2','','気づき・考え方の変化'],['29','枚','Webで公開した講義スライド']],
+    kw:['LPは仮説を見せる道具','AIにつくらせないものを決める','説明せずに見せてみる'],
+    voices:['1対1で壁打ちさせてもらえたのが良かったです。','松本さんのパワーに引き込まれ、「よし、もっとやったるぞ！」という気持ちになりました！','LPを作って、当てて行ってみたい。'], voiceNote:'終了アンケートより',
+    sheets:[{img:'img/ws-dojo.webp',pdf:'files/dojo-worksheet.pdf',label:'当日のワークシート「今日の現在地。」'}] }
+];
+
+const FIELDS=['公民館・社会教育','スマホ講座','AI活用','クリエイティブ','マーケティング','LP制作','ブランディング','DX','業務効率化','経営'];
+document.getElementById('mq').innerHTML=[...FIELDS,...FIELDS,...FIELDS,...FIELDS].map(f=>`<span>${f}</span>`).join('');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// gallery items: every slide of every talk (16:9)
+// the gallery shows one cover per talk; the detail page shows every slide of that talk
+const ITEMS=TALKS.map((t,ti)=> typeof t.cover==='string' ? {ti,img:`img/${t.cover}.webp`} : {ti,gen:t.cover,cover:true});
+const SLIDES=ti=>{ const t=TALKS[ti]; return [...(t.slides||[]).map(sl=>({ti,img:`img/${sl}.webp`})), ...(t.gen||[]).map(g=>({ti,gen:g}))]; };
+const N=ITEMS.length, COPIES=Math.max(3,Math.ceil(24/N)), L=N*COPIES;
+const hero=document.querySelector('.hero'), shelf=document.getElementById('shelf'), stage=document.getElementById('stage');
+
+function genHTML(t,g){
+  const fg=g.fg||'#121212';
+  const head=`<div class="h"><span>${esc(t.host)}</span><span>${t.date.slice(0,7)}</span></div>`;
+  if(g.big&&g.title) return `<div class="gen" style="background:${g.bg};color:${fg}">${head}<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:4%"><div class="t" style="font-size:calc(var(--Hp)*.1)">${esc(g.title)}<small>${esc(g.small)}</small></div><div class="big" style="font-size:calc(var(--Hp)*.36);white-space:nowrap">${g.big}<small>${g.u}</small></div></div></div>`;
+  if(g.big) return `<div class="gen" style="background:${g.bg};color:${fg}">${head}<div class="big">${g.big}<small>${g.u}</small></div></div>`;
+  return `<div class="gen" style="background:${g.bg};color:${fg}">${head}<div class="t">${esc(g.title)}<small>${esc(g.small)}</small></div></div>`;
+}
+
+let H,W,U,STEP,EXTRA,XS=[],P=1400;
+function measure(){
+  const probe=document.createElement('div'); probe.style.cssText='position:absolute;height:var(--H);visibility:hidden';
+  hero.appendChild(probe); H=probe.getBoundingClientRect().height; probe.remove();
+  W=H*16/9; STEP=W*(innerWidth<768?.34:.30); EXTRA=W*.42; U=W*(innerWidth<768?1.1:1.5);
+  stage.style.setProperty('--Hp',H+'px'); stage.style.setProperty('--W',W+'px');
+  XS=[]; let acc=0; for(let u=0;u<=3*U+4;u+=2){ XS.push(acc); acc+=2/(1+Math.pow(u/U,1.5)); }
+}
+const xsc=u=>Math.sign(u)*(XS[Math.min(XS.length-1,Math.round(Math.abs(u)/2))]||0);
+const scl=u=>1/(1+Math.pow(Math.abs(u)/U,1.5));
+const B=r=>Math.abs(r)<1?(r+Math.sin(Math.PI*r)/Math.PI)/2:Math.sign(r)*.5;
+const F=r=>r*STEP+EXTRA*2*B(r);
+const rel=(v,s)=>{let r=((v-s)%L+L)%L; if(r>=L/2) r-=L; return r;};
+const sstep=x=>x*x*(3-2*x);
+
+const cards=[];
+for(let v=0;v<L;v++){
+  const it=ITEMS[v%N], t=TALKS[it.ti];
+  const el=document.createElement('div'); el.className='card'; el.dataset.v=v;
+  el.innerHTML=`<div class="face">${it.img?`<img src="${it.img}" alt="" draggable="false" loading="lazy">`:genHTML(t,it.gen)}${it.img?`<span class="tag">${esc(t.host)}</span>`:''}</div>`;
+  stage.appendChild(el); cards.push({el,face:el.firstElementChild,lift:0,hover:false,v});
+  el.addEventListener('pointerenter',()=>cards[v].hover=true);
+  el.addEventListener('pointerleave',()=>cards[v].hover=false);
+}
+
+const preview=TALKS.find(t=>t.id===new URLSearchParams(location.search).get('view'));
+const startIdx=TALKS.findIndex(t=>t.id===(preview?.id || 'dojo'));
+let s=N*Math.floor(COPIES/2)+startIdx, T=s, dragging=false, dragMoved=false, tiltX=0,tiltY=0, mx=innerWidth/2,my=innerHeight/2, activeItem=-1, activeTalk=-1, detailOpen=false, dotPos=null;
+
+const tl=document.getElementById('tl'), dot=document.getElementById('dot');
+const TL0={y:2025,m:8}, TL1={y:2026,m:12}, TLN=(TL1.y-TL0.y)*12+TL1.m-TL0.m;
+for(let i=0;i<=TLN;i++){
+  const mm=(TL0.m-1+i)%12+1, yy=TL0.y+Math.floor((TL0.m-1+i)/12), x=i/TLN*100;
+  const tk=document.createElement('div'); tk.className='tk'; tk.style.left=x+'%'; tk.style.height=mm===1?'14px':'9px'; tk.style.opacity='.7'; tl.appendChild(tk);
+  const yl=document.createElement('div'); yl.className='yl'+(i%2?' odd':''); yl.style.left=x+'%'; yl.textContent=(i===0||mm===1?yy+'.':'')+String(mm).padStart(2,'0');
+  if(i===0) yl.style.transform='none'; if(i===TLN) yl.style.transform='translateX(-100%)';
+  if(i===0||i===TLN||((mm===1||mm===4||mm===7||mm===10)&&i>2&&i<TLN-1)) yl.classList.add('q');
+  tl.appendChild(yl);
+}
+TALKS.forEach(t=>{ const m=document.createElement('div'); m.className='tk'; m.style.cssText+=`left:${monthPos(t)*100}%;height:16px;top:4px;width:2px;background:var(--ink)`; tl.appendChild(m); });
+function monthPos(t){return ((t.y-TL0.y)*12+(t.m-TL0.m)+(t.d-1)/31)/TLN;}
+
+function swap(id,html,dir){
+  const box=document.getElementById(id).parentElement;
+  const old=[...box.children];
+  if(!old[0].innerHTML){ old[0].innerHTML=html; return; }
+  const n=document.createElement('span'); n.className=old[0].className; n.innerHTML=html; box.appendChild(n);
+  const opt={duration:reduce?1:650,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'};
+  n.animate([{transform:`translateY(${dir*105}%)`},{transform:'translateY(0)'}],opt);
+  old.forEach(o=>{o.removeAttribute('id'); o.animate([{transform:'translateY(0)'},{transform:`translateY(${-dir*105}%)`}],opt).onfinish=()=>o.remove();});
+  n.id=id;
+}
+function setTalk(ti,dir){
+  const t=TALKS[ti];
+  swap('cSub',`${esc(t.host)}　/　${t.date}`,dir);
+  swap('cTitle',esc(t.short||t.title),dir);
+  swap('cMeta',`${esc(t.field)} — ${esc(t.format)}`,dir);
+}
+
+const play=document.getElementById('play');
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  s+=(T-s)*(reduce?1:(1-Math.exp(-(dragging?18:5.2)*dt)));
+  if(Math.abs(s)>L*4){ const sh=Math.trunc(s/L)*L; s-=sh; T-=sh; }
+  const ai=((Math.round(s)%N)+N)%N;
+  if(ai!==activeItem){ const ti=ITEMS[ai].ti; if(ti!==activeTalk){ setTalk(ti, activeTalk<0?1:(Math.sign(T-s)||1)); activeTalk=ti; } activeItem=ai; }
+  const settled=Math.abs(T-s)<.3;
+  const srect=shelf.getBoundingClientRect(), cyPx=srect.top+srect.height/2;
+  const onCover=settled&&!detailOpen&&Math.abs(mx-innerWidth/2)<.5*W&&Math.abs(my-cyPx)<.5*H;
+  const tY=onCover?(mx-innerWidth/2)/(.5*W)*6:(mx-innerWidth/2)/innerWidth*3, tX=onCover?-(my-cyPx)/(H/2)*5:0;
+  const e7=1-Math.exp(-7*dt); tiltY+=(tY-tiltY)*e7; tiltX+=(tX-tiltX)*e7;
+  shelf.style.cursor=dragging?'grabbing':(onCover?'pointer':'grab');
+  for(const c of cards){
+    const r=rel(c.v,s), o=sstep(Math.max(0,1-Math.abs(r))), u=F(r);
+    if(Math.abs(u)>U*2.1){ c.el.style.visibility='hidden'; continue; }
+    c.el.style.visibility='visible';
+    const want=(c.hover&&Math.abs(r)>.5)?1:0; c.lift+=(want-c.lift)*(reduce?1:(1-Math.exp(-12*dt)));
+    const sc=scl(u), k=1/sc;
+    const z=P*(1-k)+o*H*.18, x=xsc(u)*k, y=(H*.5*(1-sc)*.5+o*H*.01-c.lift*H*.06)*k;
+    const ry=-Math.sign(u)*Math.min(1,Math.abs(u)/U)*42*(1-o)+tiltY*o, rx=tiltX*o;
+    c.el.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    c.el.style.zIndex=Math.round(3000+z);
+    c.face.style.setProperty('--shade',Math.min(.55,(1-sc)*.5));
+    c.face.style.setProperty('--tag',o);
+  }
+  const ps=detailOpen?0:sstep(Math.max(0,1-Math.abs(T-s)*3));
+  play.style.left=(innerWidth/2+W/2-30)+'px'; play.style.top=(cyPx-hero.getBoundingClientRect().top+H*.5-30)+'px';
+  play.style.transform=`scale(${ps})`;
+  const tp=monthPos(TALKS[ITEMS[((Math.round(s)%N)+N)%N].ti]);
+  if(dotPos===null||Math.abs(tp-dotPos)>.6) dotPos=tp; else dotPos+=(tp-dotPos)*(1-Math.exp(-8*dt));
+  dot.style.left=(dotPos*100)+'%';
+  requestAnimationFrame(frame);
+}
+
+let x0=0,T0=0;
+shelf.addEventListener('pointerdown',e=>{ if(detailOpen) return; dragging=true; dragMoved=false; x0=e.clientX; T0=T; });
+addEventListener('pointermove',e=>{ mx=e.clientX; my=e.clientY; if(!dragging) return; const dx=e.clientX-x0; if(Math.abs(dx)>5){ dragMoved=true; shelf.classList.add('drag'); } if(dragMoved) T=T0-dx/STEP*.8; });
+addEventListener('pointerup',()=>{ if(!dragging) return; dragging=false; shelf.classList.remove('drag'); if(dragMoved) T=Math.round(T); });
+shelf.addEventListener('click',e=>{
+  if(dragMoved){ dragMoved=false; return; }
+  const el=e.target.closest('.card'); if(!el) return;
+  const r=rel(+el.dataset.v,T);
+  if(Math.abs(r)<.5&&Math.abs(T-s)<.3) openDetail(); else T=Math.round(T+r);
+});
+let wheelTimer=null;
+shelf.addEventListener('wheel',e=>{
+  if(detailOpen||Math.abs(e.deltaX)<=Math.abs(e.deltaY)) return;
+  e.preventDefault(); T+=e.deltaX/STEP*.4; clearTimeout(wheelTimer); wheelTimer=setTimeout(()=>T=Math.round(T),160);
+},{passive:false});
+document.getElementById('prev').onclick=()=>T=Math.round(T)-1;
+document.getElementById('next').onclick=()=>T=Math.round(T)+1;
+function goTalk(ti){
+  const cur=((Math.round(T)%N)+N)%N; let best=null;
+  for(let dlt=-N;dlt<=N;dlt++){ const it=ITEMS[(((cur+dlt)%N)+N)%N]; if(it.ti===ti&&(best===null||Math.abs(dlt)<Math.abs(best))) best=dlt; }
+  // jump to the first slide of that talk going the short way
+  T=Math.round(T)+(best||0);
+}
+document.getElementById('tlhit').addEventListener('click',e=>{
+  const rc=e.currentTarget.getBoundingClientRect(), p=(e.clientX-rc.left)/rc.width;
+  let best=0,bd=9; TALKS.forEach((t,i)=>{const dd=Math.abs(monthPos(t)-p); if(dd<bd){bd=dd;best=i;}}); goTalk(best);
+});
+addEventListener('keydown',e=>{
+  if(detailOpen){ if(e.key==='Escape') closeDetail(); return; }
+  if(hero.getBoundingClientRect().bottom<120) return;
+  if(e.key==='ArrowLeft') T=Math.round(T)-1; else if(e.key==='ArrowRight') T=Math.round(T)+1; else if(e.key==='Enter'&&document.activeElement===document.body) openDetail();
+});
+
+// detail
+const detail=document.getElementById('detail'), dLeft=document.getElementById('dLeft'), blots=document.getElementById('blots'), art=document.getElementById('posterArt'), thumbs=document.getElementById('thumbs');
+const CIRCLES=[[500,330,0],[1150,600,120],[840,120,220],[300,760,300],[1350,250,360],[880,860,420],[780,470,180]];
+let inkRaf=null, coverRect=null;
+function activeFace(){ const c=cards.find(c=>Math.abs(rel(c.v,T))<.5); return c?c.face:null; }
+function slideSVG(it){
+  const t=TALKS[it.ti];
+  if(it.img) return `<image href="${it.img}" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>`;
+  const g=it.gen, fg=g.fg||'#121212';
+  const head=`<text x="80" y="110" font-family="Inter Tight,sans-serif" font-weight="600" font-size="34" letter-spacing="5" fill="${fg}">${esc(t.host)}　${t.date.slice(0,7)}</text>`;
+  if(g.big) return `<rect width="1600" height="900" fill="${g.bg}"/>${head}<text x="60" y="830" font-family="Inter Tight,sans-serif" font-weight="800" font-size="520" letter-spacing="-30" fill="${fg}">${g.big}<tspan font-size="150" dx="20">${g.u}</tspan></text>`;
+  return `<rect width="1600" height="900" fill="${g.bg}"/>${head}<text x="80" y="720" font-family="Noto Sans JP,sans-serif" font-weight="900" font-size="104" fill="${fg}">${esc(g.title)}</text><text x="80" y="800" font-family="Noto Sans JP,sans-serif" font-weight="700" font-size="40" fill="${fg}">${esc(g.small)}</text>`;
+}
+function bleed(){
+  blots.innerHTML=CIRCLES.map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="0" fill="#fff"/>`).join('');
+  const circles=[...blots.children], t0=performance.now()-(reduce?9000:0);
+  cancelAnimationFrame(inkRaf);
+  (function grow(now){ let done=true; circles.forEach((c,i)=>{ const p=Math.max(0,Math.min(1,(now-t0-CIRCLES[i][2])/1250)); if(p<1) done=false; c.setAttribute('r',1100*(1-Math.pow(1-p,3))); }); if(!done) inkRaf=requestAnimationFrame(grow); })(performance.now());
+}
+function showSlide(it,delay){ art.innerHTML=slideSVG(it); if(delay){ setTimeout(bleed,delay);} else bleed();
+  [...thumbs.children].forEach(b=>b.setAttribute('aria-current',String(b._it===it))); }
+function openDetail(){
+  if(detailOpen) return; T=Math.round(T); s=T;
+  const it=ITEMS[((Math.round(T)%N)+N)%N], t=TALKS[it.ti]; detailOpen=true;
+  const st=t.stats.map(([n,u,l])=>`<div><b>${n}<small>${u}</small></b><span>${esc(l)}</span></div>`).join('');
+  const lines=[
+    `<span class="d-sub lbl">${esc(t.hostFull)}</span>`,
+    `<h2 class="d-title" id="dTitle">${esc(t.title)}</h2>`,
+    `<p class="d-meta">${t.date}　/　${esc(t.format)}　/　${esc(t.audience)}</p>`,
+    `<p class="d-copy">${esc(t.copy)}</p>`,
+    `<div class="d-stats">${st}</div>`,
+    `<div class="d-kw">${t.kw.map(k=>`<span>${esc(k)}</span>`).join('')}</div>`,
+    ...(t.voices?[(()=>{const q=v=>`<p class="d-voice">「${esc(v)}」</p>`, head=t.voices.slice(0,4).map(q).join(''), rest=t.voices.slice(4);
+      return `<div class="d-voices${t.voices.length>3?' many':''}">${head}${rest.length?`<details class="d-more"><summary>ほかの声を見る（${rest.length}件）</summary>${rest.map(q).join('')}</details>`:''}<small class="d-vnote">${esc(t.voiceNote)}${t.voiceRaw?'':'（原文ママ・抜粋）'}</small></div>`;})()]:[]),
+    ...(t.episode?[`<div class="d-episode"><b class="lbl">EPISODE</b><p>${esc(t.episode)}</p></div>`]:[]),
+    ...(t.notes?[`<div class="d-notes"><b class="lbl">READ ON NOTE ― 講演をもとにした${t.notes.length>1?`連載（全${t.notes.length}回）`:'記事'}</b>${t.notes.map(([n,ti,u])=>`<a href="${u}" target="_blank" rel="noopener"><span>${n==='—'?'NOTE':'#'+n}</span>${esc(ti)}<i>↗</i></a>`).join('')}</div>`]:[]),
+    ...(t.sheets?[`<div class="d-sheets">${t.sheets.map(w=>`<a class="sheet" href="${w.pdf}" target="_blank" rel="noopener"><img src="${w.img}" alt="${esc(w.label)}" loading="lazy"><div><b>WORKSHEET ↗</b><span>${esc(w.label)}</span><small>PDFを開く</small></div></a>`).join('')}</div>`]:[]),
+    `<div class="d-btns"><a class="btn fill lbl" href="#contact" data-close data-talk="${t.id}">この事例をもとに相談する ↘</a>${t.link?`<a class="btn lbl" href="${t.link}" target="_blank" rel="noopener">スライドを開く ↗</a>`:''}</div>`
+  ];
+  detail.querySelector('.detail-nav a').dataset.talk=t.id;
+  dLeft.innerHTML=lines.map(l=>`<div class="mask">${l}</div>`).join('');
+  const own=SLIDES(it.ti); const first=own[0];
+  thumbs.innerHTML=''; own.forEach(x=>{ const b=document.createElement('button'); b._it=x; b.setAttribute('aria-label','スライドを表示');
+    b.innerHTML=x.img?`<img src="${x.img}" alt="" loading="lazy">`:`<span style="display:block;width:100%;height:100%;background:${x.gen.bg}"></span>`; b.onclick=()=>showSlide(x,0); thumbs.appendChild(b); });
+  showSlide(it.img?own.find(x=>x.img===it.img)||first:first,520);
+  const f=activeFace(); const rc=f?f.getBoundingClientRect():{top:innerHeight/2,left:innerWidth/2,right:innerWidth/2,bottom:innerHeight/2};
+  coverRect=rc;
+  detail.classList.add('on'); detail.scrollTop=0; document.body.style.overflow='hidden';
+  const from=`inset(${rc.top}px ${innerWidth-rc.right}px ${innerHeight-rc.bottom}px ${rc.left}px round 6px)`;
+  detail.animate([{clipPath:from},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:reduce?1:1050,easing:'cubic-bezier(.76,0,.18,1)',fill:'both'});
+  [...dLeft.children].forEach((m,i)=>m.firstElementChild.animate([{transform:'translateY(110%)'},{transform:'translateY(0)'}],{duration:reduce?1:900,delay:reduce?0:620+i*75,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'}));
+  document.getElementById('dClose').focus({preventScroll:true});
+}
+function closeDetail(){
+  if(!detailOpen) return;
+  const f=activeFace(); const rc=f?f.getBoundingClientRect():coverRect;
+  const to=`inset(${rc.top}px ${innerWidth-rc.right}px ${innerHeight-rc.bottom}px ${rc.left}px round 6px)`;
+  detail.scrollTop=0;
+  detail.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:to}],{duration:reduce?1:850,easing:'cubic-bezier(.76,0,.18,1)',fill:'both'}).onfinish=()=>{
+    detail.classList.remove('on'); detail.getAnimations().forEach(a=>a.cancel()); detailOpen=false; document.body.style.overflow=''; cancelAnimationFrame(inkRaf); };
+}
+document.getElementById('dClose').onclick=closeDetail;
+const refBox=document.querySelector('.chosen'), refInput=document.querySelector('input[name="参考にしたい実績"]');
+function chooseTalk(t){
+  refInput.disabled=refBox.hidden=!t;
+  refBox.querySelector('strong').textContent=refInput.value=t?t.host+' ／ '+t.title:'';
+}
+refBox.querySelector('button').onclick=()=>chooseTalk(null);
+detail.addEventListener('click',e=>{ const link=e.target.closest('[data-close]'); if(link){ e.preventDefault(); chooseTalk(TALKS.find(t=>t.id===link.dataset.talk)); closeDetail(); setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:reduce?'auto':'smooth'}),900); } });
+
+measure(); addEventListener('resize',measure);
+requestAnimationFrame(frame);
+
+// autoplay: advance one slide every 3.2s while idle; pause on interaction, hover over the shelf, open detail or hidden tab
+const AUTO_MS=3200, IDLE_MS=6000;
+let autoOn=!reduce, lastTouch=0, nextAt=performance.now()+AUTO_MS, overShelf=false;
+const autoBtn=document.getElementById('auto');
+function paintAuto(){ autoBtn.setAttribute('aria-pressed',String(autoOn)); autoBtn.textContent=autoOn?'AUTO ●':'AUTO ○'; }
+autoBtn.onclick=()=>{ autoOn=!autoOn; paintAuto(); nextAt=performance.now()+AUTO_MS; };
+paintAuto();
+const touch=()=>{ lastTouch=performance.now(); nextAt=lastTouch+IDLE_MS; };
+shelf.addEventListener('pointerenter',()=>overShelf=true);
+shelf.addEventListener('pointerleave',()=>{ overShelf=false; touch(); });
+['pointerdown','wheel','keydown'].forEach(ev=>addEventListener(ev,touch,{passive:true}));
+document.getElementById('prev').addEventListener('click',touch); document.getElementById('next').addEventListener('click',touch);
+(function autoLoop(now){
+  if(autoOn && !detailOpen && !dragging && !overShelf && !document.hidden && now>=nextAt && hero.getBoundingClientRect().bottom>200){
+    T=Math.round(T)+1; nextAt=now+AUTO_MS;
+  }
+  requestAnimationFrame(autoLoop);
+})(performance.now());
+
+if(preview) requestAnimationFrame(()=>{openDetail();});
+</script>
+</body>
+</html>

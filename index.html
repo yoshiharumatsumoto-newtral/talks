@@ -287,6 +287,21 @@ html{scroll-padding-top:76px}
 @media(max-width:767px){.catch .en{font-size:12px}}
 @media(min-width:768px) and (max-height:850px){.catch{top:calc(var(--cy) - var(--H)/2 - 32px)}.caption{gap:6px;top:calc(var(--cy) + var(--H)/2 + 2.6vh)}}
 @media(min-width:768px) and (max-height:750px){:root{--H:min(41.8vh,26.4vw,calc(75vh - 244px))}.catch{top:calc(var(--cy) - var(--H)/2 - 32px)}.caption{gap:4px}.tl{bottom:46px}.hint,.scrolldown{bottom:12px}}
+@media(min-width:768px){
+:root{--bar:62px;--strip:clamp(66px,9svh,98px);--H:min(41.8svh,26.4vw,clamp(200px,calc(84svh - 370px),600px));--cy:48.5%}
+html{scroll-padding-top:var(--bar)}
+.top{height:var(--bar)}
+.top .cta{padding-block:10px}
+.hero{height:calc(100svh - var(--strip));min-height:610px}
+.marquee{height:var(--strip);display:flex;align-items:center}
+.marquee .tr{flex:none;padding-block:0}
+
+.catch{top:calc(var(--cy) - var(--H)/2 - clamp(25px,calc(10svh - 52px),55px))}
+.caption,.arrow{top:calc(var(--cy) + var(--H)/2 + 3.2svh)}
+.caption{gap:clamp(5px,calc(2svh - 11px),10px)}
+.tl{bottom:clamp(42px,calc(8svh - 25px),64px)}
+.hint,.scrolldown{bottom:clamp(12px,calc(4svh - 18px),24px)}
+}
 </style>
 </head>
 <body>

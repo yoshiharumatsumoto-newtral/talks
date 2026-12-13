@@ -134,8 +134,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- below ---------- */
 .marquee{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);overflow:hidden;white-space:nowrap}
-.marquee .tr{display:inline-flex;gap:56px;padding:22px 0;animation:mq 42s linear infinite;font-family:var(--ja);font-weight:300;font-size:clamp(22px,2.8vw,40px);letter-spacing:.02em}
-@keyframes mq{to{transform:translateX(calc(-50% - 28px))}}
+.marquee .tr{display:inline-flex;gap:62px;align-items:center;padding:22px 0;animation:mq 42s linear infinite;font-family:var(--ja);font-weight:300;font-size:clamp(22px,2.8vw,40px);letter-spacing:.02em}
+.marquee .tr span{transform:scale(.85);letter-spacing:.095em}
+
+@keyframes mq{to{transform:translateX(calc(-50% - 31px))}}
 .menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:clamp(64px,8vw,120px) 36px 0}
 .menu article{border-top:1.5px solid var(--ink);padding-top:18px}
 .menu h3{font-family:var(--ja);font-weight:900;font-size:clamp(22px,2.2vw,30px);line-height:1.35;margin-top:14px}
@@ -257,6 +259,24 @@ html{scroll-padding-top:76px}
  .bio .fields{font-size:13px;margin-top:14px}
 }
 @media(max-width:370px){.bio>p br{display:none}.bio .fields{font-size:12px}}
+.d-stats span{white-space:pre-line}
+.d-stats{container-type:inline-size}
+.d-stats[data-id=aichi]{grid-template-columns:1fr 1fr minmax(119px,1fr)}
+.d-stats b{font-size:clamp(26px,8.2cqi,52px);white-space:nowrap}
+.d-stats[data-id=nice] b{font-size:clamp(24px,7.6cqi,46px)}
+@container(max-width:340px){.d-stats span{font-size:11px}.d-stats b small{font-size:.36em}}
+@media(max-width:365px){.d-stats{gap:6px}.d-stats[data-id=aichi]{grid-template-columns:1fr 1fr 111px}}
+.caption .c-sub{font-size:13px;line-height:1.45;letter-spacing:.14em}
+.caption .c-meta{font-size:14px;line-height:1.55;letter-spacing:.045em;text-wrap:balance}
+.d-sub{font-size:13px;line-height:1.6;letter-spacing:.1em}
+.d-meta,.d-voices .d-voice,.d-voices.many .d-voice,.d-episode p{font-size:15px}
+.d-stats span{font-size:13px}
+.d-stats[data-id=aichi]{grid-template-columns:1fr 1fr minmax(132px,1fr)}
+@media(max-width:767px){.caption .c-sub{font-size:12px;letter-spacing:.08em}.caption .c-meta{font-size:13px;padding:0}.caption{gap:8px}.d-stats span{font-size:12px}.d-stats[data-id=aichi]{grid-template-columns:1fr 1fr minmax(121px,1fr)}}
+@media(max-width:365px){.d-stats[data-id=aichi] span{font-size:11px}.d-stats[data-id=aichi]{grid-template-columns:1fr 1fr 111px}}
+@media(max-width:767px){.caption .sep{display:block;font-size:0}}
+.duration{font:600 .58em/1.3 var(--ja);letter-spacing:0;white-space:nowrap;display:inline-block;margin-left:.35em;vertical-align:.08em}
+@media(max-width:767px) and (max-height:720px){.caption .c-meta{display:none}}
 </style>
 </head>
 <body>
@@ -344,17 +364,17 @@ const TALKS = [
     copy:'対話はデザインになる。デザインは対話を呼ぶ。', format:'講演＋対話', audience:'長野県まちむら寄り添いファシリテーター',
     link:'https://drive.google.com/file/d/17KsEh5WzsJOGkU5NHvHdUsdW79qzVAQx/view?usp=sharing',
     cover:'machi-01', slides:['machi-01','machi-02','machi-04','machi-05','machi-08','machi-09','machi-11','machi-12','machi-15','machi-16','machi-19','machi-21'],
-    stats:[['4','つ','投げかけた問い'],['3','つ','住民の声から生まれた事例'],['23','枚','講演スライド']],
+    stats:[["4", "つ", "対話を深める問い"], ["3", "つ", "住民の声から生まれた事例"], ["77", "回", "優良公民館表彰\n（松川村公民館）"]],
     kw:['なぜ対話なのか','聞いて、カタチにする','越境＋翻訳'],
     notes:[['—','対話はデザインになる。デザインは対話を呼ぶ。','https://note.com/jinzablou/n/n5ca849353ebb']],
   },
   { id:'sss', no:'02', date:'2025.10.27', y:2025, m:10, d:27, color:'#2EC4B6', ink:'#121212',
     host:'信州スタートアップステーション', hostFull:'信州スタートアップステーション　SSSセミナー',
     title:'地域発 リアルな課題からつくるビジネスへの挑戦と成長', short:'リアルな課題からつくるビジネス', sub:'', field:'スタートアップ・経営',
-    copy:'リアルな課題は、確かに可能性がある。', format:'オンラインセミナー', audience:'起業・新規事業に関心のある方',
+    copy:'リアルな課題は、確かに可能性がある。', format:'オンラインセミナー／60分', audience:'起業・新規事業に関心のある方',
     link:'https://drive.google.com/file/d/1WF4g75OlYg8noMVL5KB8ybfdAdQsfdZH/view?usp=sharing',
     cover:'sss-01', slides:['sss-01','sss-03','sss-05','sss-06','sss-13','sss-20','sss-22','sss-23','sss-27','sss-28','sss-48','sss-60'],
-    stats:[['64','枚','講演スライド'],['5','つ','いまの事業モデルの型'],['3','つ','デザインへの期待']],
+    stats:[["5", "つ", "事業モデルの型"], ["3", "つ", "デザインへの期待"], ["60", "分", "オンライン研修"]],
     kw:['そこに住む視点','抽象度を上げる','稼げなければ続かない'],
     notes:[['01','リアルな課題は確かに可能性がある','https://note.com/jinzablou/n/nd35c4a1ba8bb'],['02','都会から地域へ――“そこに住む視点”','https://note.com/jinzablou/n/n732f48307a7b'],['03','アイデアは抽象度を上げて、具体は最小で試す','https://note.com/jinzablou/n/n1d584132420c'],['04','結局は、すべて人と時間のデザイン','https://note.com/jinzablou/n/n5b2be0351947'],['05','仕組みの先にある変化――“わかっているのに動けない”を越えるために','https://note.com/jinzablou/n/n3824dbc5521a'],['06','変化は、内側からしか始まらない','https://note.com/jinzablou/n/ne1f965cfd23c']], },
   { id:'nice', no:'03', date:'2025.12.16', y:2025, m:12, d:16, color:'#6E7BF2', ink:'#FFFFFF',
@@ -363,7 +383,7 @@ const TALKS = [
     copy:'"これから"のために、自社の"らしさ"に気付く。', format:'講義＋対話ワーク／3時間', audience:'ビジネス・チャレンジ・フォーラム参加企業',
     link:'https://drive.google.com/file/d/13l8xvC7THcwM4EOKDH5OCx-mPh92gZgj/view?usp=sharing',
     cover:'nice-19', slides:['nice-19','nice-01','nice-05','nice-06','nice-07','nice-10','nice-14','nice-16','nice-17','nice-20','nice-24','nice-33','nice-34'],
-    stats:[['16','名','4グループの対話ワーク'],['9','つ','自社らしさを見つける入り口'],['35','枚','講演スライド']],
+    stats:[["4", "グループ", "対話ワーク"], ["外から", "", "自社らしさを探る視点"], ["3", "時間", "自社と向き合う時間"]],
     kw:['らしさを言語化する','カッコいい雇用','ローカルゼブラ'],
     sheets:[{img:'img/ws-nice.webp',pdf:'files/nice-worksheet.pdf',label:'当日のワークシート（現在→これから／内→外）'}] },
   { id:'cci', no:'04', date:'2026.01.29', y:2026, m:1, d:29, color:'#FFFFFF', ink:'#121212',
@@ -374,7 +394,7 @@ const TALKS = [
     notes:[['—','みんなで生成AI勉強会やっときました','https://note.com/jinzablou/n/n72a0031f084d']],
     link:'https://drive.google.com/file/d/116bmGOlKPGTF_Qaap4EPf5hXWo_cW4Rk/view?usp=sharing',
     cover:'cci-01', slides:['cci-01','cci-03','cci-05','cci-06','cci-09','cci-10','cci-11','cci-12','cci-13','cci-14','cci-17','cci-18'],
-    stats:[['85.7','%','「とても満足」＋「満足」（回答42名）'],['69','%','「明日から試すこと」を記入'],['59.5','%','すぐ使える成果物を持ち帰り']],
+    stats:[["3", "分科会", "選べる学び"], ["85.7", "%", "満足度"], ["59.5", "%", "成果物を持ち帰り"]],
     kw:['業務効率化','クリエイティブ','事例・アイデア'],
     voices:['考える前にAIを使う意識','このようなAI勉強会は、OB交えて定期的に行ってもらえれば、時代の進化にも対応できていいと思います。','今回は大変ためになりました。新しい事を教えて下さい。'], voiceNote:'アンケートより' },
   { id:'seiro', no:'05', date:'2026.02.18', y:2026, m:2, d:18, color:'#FF5A1F', ink:'#121212',
@@ -384,7 +404,7 @@ const TALKS = [
     episode:'セミナー直後の懇親会で、さっそくAIで中締めの挨拶を考えていた方が、僕のところへ相談に来ました。僕も少しお手伝い。その方が聖籠町の青年部の未来は日本の未来だと語ると、会場から拍手と歓声が。みんなの中にぼんやりあった思いが言葉になって、「そう思ってたのは、自分だけじゃなかった」と感じられた瞬間だったのかなと思います。',
     link:'https://drive.google.com/file/d/1nyosvVgyE7m_XhVjA0wQJ_uq3LHYQ2BO/view?usp=sharing',
     cover:'seiro-01', slides:['seiro-01','seiro-02','seiro-03','seiro-04','seiro-05','seiro-07','seiro-08','seiro-14','seiro-15','seiro-25','seiro-34','seiro-35'],
-    stats:[['14','名','参加者（約6割が建設・建築系）'],['100','%','満足度（回答12名）'],['64','%','受講前のAI未経験率']],
+    stats:[["64", "%", "AI未経験者"], ["100", "%", "満足度"], ["100", "%", "次のアクションを記入"]],
     kw:['採用・求人','業種別のヒント','プロンプトの型'],
     notes:[['—','聖籠町で感じた「自分だけじゃない」感覚','https://note.com/jinzablou/n/ndc43d7302669']],
     voices:['自分で調べるより1000倍早いのでとりあえずチャッピーを習慣にしたいと思います','ＡＩを少しずつ取り入れていこうと思います','ＡＩについて定期的に勉強会を開催したい'], voiceNote:'アンケートより' },
@@ -394,7 +414,7 @@ const TALKS = [
     copy:'住民のアイデアを、カタチにする公民館へ。', format:'オンライン講義／90分', audience:'公民館職員・社会教育主事・行政職員など',
     link:'https://drive.google.com/file/d/1p7o9V9i3zDSCfQBqD7Cui38UUtfZmy7s/view?usp=sharing',
     cover:'aichi-01', slides:['aichi-01','aichi-3','aichi-11','aichi-12','aichi-13','aichi-15','aichi-18','aichi-19','aichi-21','aichi-22','aichi-14','aichi-16'],
-    stats:[['96','%','「参考になった」以上（受講者25名）'],['40','%','「大変参考になった」'],['31','名','アンケート回答者']],
+    stats:[["96", "%", "参考になった"], ["90", "分", "オンライン研修"], ["77", "回", "文部科学大臣表彰\n優良公民館表彰の事例"]],
     kw:['まずは話を聴く','小さくても形にしてみる','支えながら手放していく'],
     voices:['アイデアは抽象度を上げないとおもしろくならないという考え方','学びは内容のみではなく、むしろ、関係性の構築のプロセスそのものに宿るのではないかということ。','経営者や議員などの肩書を持つ社会起業家の講師から、公民館職員以外の目線の社会教育・公民館の在り方を学ぶことができた。','自分の得意分野を活かすことができるとき、少しは自信をもって活動できるようになれそうです。','地域ごとに、さまざまな活動の仕方があり、人と人との関わりの中で、沢山の情報も得る事ができる。また、コミュニケーションも自然ととれるようになっていくこと。','「視覚的に伝わる見せ方」は、SNSに限らず大事な視点だと思いました。ポスター、配布物などにも活かしたい','役員の手ごろな講座メニューをやってもらうのではなく、やりたいことをやってみることから始めること。','実現できるかどうかよりも、まずは地域住民への話に耳を傾けること。','対話の大切さを知ったので、意識して関係性をつくっていきたいです。','価値観が異なる人との交流ができるよう、様々な関係性が生まれる開かれた場づくりを実践していきたい。','地域の方と直接会話するときには、これまでとは異なる視点で困っていること、やってみたいこと等をできるだけ多くの話を聞いて、取り入れられないかと考えながら会話しようと思いました。','地域活動の中で公民館はよく利用するので、今どのような使われ方をしているか、どのような人がよく訪れ、利用されているか、反対に今は関わりが少ない人たちはどういう属性にある方なのかといったことを観察したり関係する人たちに話を聞いたりしたい。そして、自分の地域の状況を知った上で、自分の活動と紐づけながら公民館という場の活用についていろんなアイデアを考えて実行していきたいです。','住民のアイデアを形にする。','場のつくり方について、新たな視点、概念をいただけたので、是非実践してみたいと思いました。','公民館の会議室の中だけにこだわらず、いろいろなスペースを活用してみること。','公民館職員として、市民と対話をする人になりたいと感じました。アンケートなどで市民の声を聞くだけではなく、直接市民が公民館に対してどう思っているか、どんな講座がやりたいのかなどを聞いて、公民館の運営に反映させていきたいです。'], voiceNote:'研修アンケートの自由記述より（抜粋）', voiceRaw:true },
   { id:'dojo', no:'07', date:'2026.12.09', y:2026, m:12, d:9, color:'#121212', ink:'#D7FC4E',
@@ -403,7 +423,7 @@ const TALKS = [
     copy:'つくる前に、見せて確かめる。', format:'講義＋制作スタジオ＋個別相談／3時間', audience:'起業・新規事業に取り組む実践者',
     cover:'dojo-01', slides:['dojo-01','dojo-04','dojo-05','dojo-07','dojo-10','dojo-13','dojo-15','dojo-21','dojo-25','dojo-29'],
     link:'https://yoshiharumatsumoto-newtral.github.io/matsumoto-dojo-lp-demo/',
-    stats:[['4.6','','満足度（5点満点・回答5名）'],['4.2','','気づき・考え方の変化'],['29','枚','Webで公開した講義スライド']],
+    stats:[["4.6", "/ 5", "満足度"], ["4.2", "", "考え方の変化"], ["1対1", "", "個別の壁打ち（90分）"]],
     kw:['LPは仮説を見せる道具','AIにつくらせないものを決める','説明せずに見せてみる'],
     voices:['1対1で壁打ちさせてもらえたのが良かったです。','松本さんのパワーに引き込まれ、「よし、もっとやったるぞ！」という気持ちになりました！','LPを作って、当てて行ってみたい。'], voiceNote:'終了アンケートより',
     sheets:[{img:'img/ws-dojo.webp',pdf:'files/dojo-worksheet.pdf',label:'当日のワークシート「今日の現在地。」'}] }
@@ -481,11 +501,15 @@ function swap(id,html,dir){
   old.forEach(o=>{o.removeAttribute('id'); o.animate([{transform:'translateY(0)'},{transform:`translateY(${-dir*105}%)`}],opt).onfinish=()=>o.remove();});
   n.id=id;
 }
+function heading(t,title){
+  const duration=t.format.split('／')[1];
+  return esc(title)+(duration?'<small class="duration"> / '+esc(duration)+'</small>':'');
+}
 function setTalk(ti,dir){
   const t=TALKS[ti];
   swap('cSub',`${esc(t.host)}　/　${t.date}`,dir);
-  swap('cTitle',esc(t.short||t.title),dir);
-  swap('cMeta',`${esc(t.field)} — ${esc(t.format)}`,dir);
+  swap('cTitle',heading(t,t.short||t.title),dir);
+  swap('cMeta',`${esc(t.field)}<span class="sep"> — </span>${esc(t.format.split('／')[0])}`,dir);
 }
 
 const play=document.getElementById('play');
@@ -581,13 +605,13 @@ function showSlide(it,delay){ art.innerHTML=slideSVG(it); if(delay){ setTimeout(
 function openDetail(){
   if(detailOpen) return; T=Math.round(T); s=T;
   const it=ITEMS[((Math.round(T)%N)+N)%N], t=TALKS[it.ti]; detailOpen=true;
-  const st=t.stats.map(([n,u,l])=>`<div><b>${n}<small>${u}</small></b><span>${esc(l)}</span></div>`).join('');
+  const st=t.stats.map(([n,u,l])=>`<div><b>${u==="回"?"<small>第</small>":""}${n}<small>${u}</small></b><span>${esc(l)}</span></div>`).join('');
   const lines=[
     `<span class="d-sub lbl">${esc(t.hostFull)}</span>`,
-    `<h2 class="d-title" id="dTitle">${esc(t.title)}</h2>`,
-    `<p class="d-meta">${t.date}　/　${esc(t.format)}　/　${esc(t.audience)}</p>`,
+    `<h2 class="d-title" id="dTitle">${heading(t,t.title)}</h2>`,
+    `<p class="d-meta">${t.date}　/　${esc(t.format.split('／')[0])}　/　${esc(t.audience)}</p>`,
     `<p class="d-copy">${esc(t.copy)}</p>`,
-    `<div class="d-stats">${st}</div>`,
+    `<div class="d-stats" data-id="${t.id}">${st}</div>`,
     `<div class="d-kw">${t.kw.map(k=>`<span>${esc(k)}</span>`).join('')}</div>`,
     ...(t.voices?[(()=>{const q=v=>`<p class="d-voice">「${esc(v)}」</p>`, head=t.voices.slice(0,4).map(q).join(''), rest=t.voices.slice(4);
       return `<div class="d-voices${t.voices.length>3?' many':''}">${head}${rest.length?`<details class="d-more"><summary>ほかの声を見る（${rest.length}件）</summary>${rest.map(q).join('')}</details>`:''}<small class="d-vnote">${esc(t.voiceNote)}${t.voiceRaw?'':'（原文ママ・抜粋）'}</small></div>`;})()]:[]),

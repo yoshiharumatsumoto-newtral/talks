@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>やってみたいを、カタチに｜松本寿治 講師実績 SPEAKER PORTFOLIO — NEWTRAL.</title>
+<title>次の研修、どうする？｜松本寿治 講師実績 SPEAKER PORTFOLIO — NEWTRAL.</title>
 <meta name="description" content="公民館・社会教育、AI活用・DX、事業づくり。地域と事業のアイデアが動き出す講演・研修。株式会社Newtral. 松本寿治">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 :root{
   --paper:#F2F1EC; --sheet:#F8F7F2; --ink:#121212; --muted:#6A6964; --lime:#D7FC4E; --orange:#FF5A1F;
   --ease:cubic-bezier(.2,.8,.2,1);
-  --H:min(38vh,24vw); --cy:49%;
+  --H:min(41.8vh,26.4vw); --cy:49%;
   --sans:"Inter Tight","Noto Sans JP",system-ui,sans-serif; --ja:"Noto Sans JP",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -138,7 +138,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .marquee .tr span{transform:scale(.85);letter-spacing:.095em}
 
 @keyframes mq{to{transform:translateX(calc(-50% - 31px))}}
-.menu{max-width:1176px;margin-inline:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:clamp(64px,8vw,120px) 36px 0}
+.menu{max-width:1412px;margin-inline:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:clamp(64px,8vw,120px) 36px 0}
 .menu article{border-top:1.5px solid var(--ink);padding-top:18px}
 .menu h3{font-family:var(--ja);font-weight:900;font-size:clamp(22px,2.2vw,30px);line-height:1.35;margin-top:14px}
 .menu p{font-family:var(--ja);font-size:14px;color:var(--muted);line-height:1.8;margin-top:10px}
@@ -171,11 +171,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .copy{display:flex;justify-content:space-between;padding:16px 0;color:#8C8B86;position:relative;background:var(--ink)}
 
 @media (max-width:767px){
-  :root{--H:min(50vw,28svh);--cy:47%}
+  :root{--H:min(52.5vw,29.4svh);--cy:47%}
   .top{height:60px;padding:0 16px}.brand .hide,.navr .hide{display:none}.brand i{width:22px}
   .catch .en{font-size:10px;letter-spacing:.22em;margin-bottom:8px}.catch h1{font-size:clamp(20px,5.6vw,26px)}
   .c-title{font-size:22px}
-  .arrow{top:calc(var(--cy) - 20px);width:40px;height:40px;border-radius:50%;background:rgba(242,241,236,.88);box-shadow:0 2px 10px rgba(0,0,0,.12)}.arrow svg{width:18px}.arrow.p{left:6px}.arrow.n{left:auto;right:6px}
+  .arrow{top:calc(var(--cy) + var(--H)*.27 - 20px);width:40px;height:40px;border-radius:50%;background:rgba(242,241,236,.88);box-shadow:0 2px 10px rgba(0,0,0,.12)}.arrow svg{width:18px}.arrow.p{left:6px}.arrow.n{left:auto;right:6px}
   .c-meta{display:block;line-height:1.6;padding:0 12px}
   .tl{left:16px;right:16px;bottom:54px}.tl .yl:not(.q){display:none}
   .hint{display:none}.scrolldown{right:16px}
@@ -277,7 +277,16 @@ html{scroll-padding-top:76px}
 @media(max-width:767px){.caption .sep{display:block;font-size:0}}
 .duration{font:600 .58em/1.3 var(--ja);letter-spacing:0;white-space:nowrap;display:inline-block;margin-left:.35em;vertical-align:.08em}
 @media(max-width:767px) and (max-height:720px){.caption .c-meta{display:none}}
-@media(min-width:768px){.menu h3{font-size:clamp(20px,2.2vw,25px);text-wrap:balance}}
+@media(min-width:768px){.menu h3{font-size:clamp(21px,2.24vw,30px);text-wrap:balance}}
+.foot .copy{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px 12px;padding:30px 0}
+.company{grid-column:1/-1;display:flex;align-items:center;gap:36px;font:500 13px/1.85 var(--ja);text-transform:none;letter-spacing:.025em}
+.company strong{font-weight:700;color:white;font-size:14px}
+.company img{width:126px;height:auto}
+@media(max-width:650px){.company{flex-direction:column;align-items:flex-start;gap:16px;font-size:12px}.company img{width:106px}.copy.lbl{letter-spacing:.07em}}
+.catch .en{font-family:var(--ja);letter-spacing:.15em;font-size:clamp(13px,1.05vw,16px)}
+@media(max-width:767px){.catch .en{font-size:12px}}
+@media(min-width:768px) and (max-height:850px){.catch{top:calc(var(--cy) - var(--H)/2 - 32px)}.caption{gap:6px;top:calc(var(--cy) + var(--H)/2 + 2.6vh)}}
+@media(min-width:768px) and (max-height:750px){:root{--H:min(41.8vh,26.4vw,calc(75vh - 244px))}.catch{top:calc(var(--cy) - var(--H)/2 - 32px)}.caption{gap:4px}.tl{bottom:46px}.hint,.scrolldown{bottom:12px}}
 </style>
 </head>
 <body>
@@ -288,7 +297,7 @@ html{scroll-padding-top:76px}
     <a class="brand lbl" href="#top">NEWTRAL.<i></i><span class="hide">SPEAKER PORTFOLIO</span></a>
     <nav class="navr lbl"><a class="hide" href="#menu">MENU</a><a class="cta" href="#contact">講演・研修の相談 ↗</a></nav>
   </header>
-  <div class="catch"><span class="en">YOSHIHARU MATSUMOTO — TALKS &amp; WORKSHOPS</span><h1>やってみたいを、<span class="m">カタチ</span>に</h1></div>
+  <div class="catch"><span class="en">イマ、必要な学びを。</span><h1>次の研修、<span class="m">どうする？</span></h1></div>
   <div class="floor" aria-hidden="true"></div>
   <div class="shelf" id="shelf"><div class="stage" id="stage"></div></div>
   <div class="play" id="play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M1 0l11 6-11 6z" fill="#121212"/></svg></div>
@@ -339,7 +348,7 @@ html{scroll-padding-top:76px}
     <div class="wide sendrow"><button class="btn send" type="submit">相談内容を送る →</button><small>送信内容は講師へのご連絡のみに使用します。</small></div>
   </form>
   </div>
-  <div class="copy lbl"><span>© NEWTRAL. INC.</span><a href="#top">ページの先頭へ ↑</a></div>
+  <div class="copy lbl"><div class="company"><img alt="NWTRL." src="data:image/png;base64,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"><div><strong>株式会社 Newtral.</strong><p>〒399-8501 長野県北安曇郡松川村1333-1</p><p>法人番号　1100001037856</p></div></div><span>© NEWTRAL. INC.</span><a href="#top">ページの先頭へ ↑</a></div>
 </footer>
 
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
@@ -541,7 +550,7 @@ function frame(now){
     c.face.style.setProperty('--tag',o);
   }
   const ps=detailOpen?0:sstep(Math.max(0,1-Math.abs(T-s)*3));
-  play.style.left=(innerWidth/2+W/2-30)+'px'; play.style.top=(cyPx-hero.getBoundingClientRect().top+H*.5-30)+'px';
+  play.style.left=(Math.min(innerWidth-48,innerWidth/2+W/2-30))+'px'; play.style.top=(cyPx-hero.getBoundingClientRect().top+H*.5-30)+'px';
   play.style.transform=`scale(${ps})`;
   const tp=monthPos(TALKS[ITEMS[((Math.round(s)%N)+N)%N].ti]);
   if(dotPos===null||Math.abs(tp-dotPos)>.6) dotPos=tp; else dotPos+=(tp-dotPos)*(1-Math.exp(-8*dt));

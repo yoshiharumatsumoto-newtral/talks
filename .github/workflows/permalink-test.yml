@@ -63,17 +63,22 @@ jobs:
               assert.equal(errors.length,0,errors.join('\\n'));
               await page.close();
               const visual=await browser.newPage({viewport,reducedMotion:'no-preference'});
-              await visual.route('https://yoshiharumatsumoto-newtral.github.io/talks/',route=>route.fulfill({status:302,headers:{location:root}}));
+              await visual.route('https://yoshiharumatsumoto-newtral.github.io/talks/?sent=1',route=>route.fulfill({status:302,headers:{location:root+'?sent=1'}}));
               await visual.goto(root+'thanks.html');
-              await visual.getByText('ギャラリーに戻る').click();
+              await visual.getByRole('dialog',{name:'ご相談を受け付けました。'}).waitFor();
+              await visual.screenshot({path:'gallery-modal-'+engine.name()+'-'+viewport.width+'.png'});
+              await visual.getByRole('button',{name:'閉じる',exact:true}).click();
+              await visual.locator('dialog.sent-notice').waitFor({state:'detached'});
               await visual.waitForURL(root);
               await visual.waitForTimeout(2600);
-              await visual.locator('#auto').click();
+              if(await visual.locator('#auto').isVisible() && await visual.locator('#auto').getAttribute('aria-pressed')==='true') await visual.locator('#auto').click();
               const widths=()=>visual.locator('.card .face').evaluateAll(nodes=>nodes.filter(n=>getComputedStyle(n.parentElement).visibility==='visible').map(n=>n.getBoundingClientRect().width).filter(w=>w>0).sort((a,b)=>b-a));
               const w=await widths();
               console.log('gallery widths after return',engine.name(),viewport.width,w);
-              assert.ok(w.length>=3 && w[0]>w[2]*1.15,'Gallery depth lost: '+w.join(','));
               await visual.screenshot({path:'gallery-'+engine.name()+'-'+viewport.width+'.png'});
+              assert.ok(w.length>=3 && w[0]>w[2]*1.15,'Gallery depth lost: '+w.join(','));
+              await visual.reload();
+              assert.equal(await visual.locator('dialog.sent-notice').count(),0);
               await visual.close();
             }
             await browser.close();

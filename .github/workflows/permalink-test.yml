@@ -42,7 +42,8 @@ jobs:
                 console.log(engine.name(),viewport.width,slug,'PASS');
               }
               await page.goto(root);
-              await page.locator('#play').click();
+              const shelfBox=await page.locator('#shelf').boundingBox();
+              await page.mouse.click(shelfBox.x+shelfBox.width/2,shelfBox.y+shelfBox.height/2);
               await page.locator('#detail.on').waitFor();
               const detailUrl=page.url();
               assert.ok(slugs.some(slug=>detailUrl===root+slug+'/'));

@@ -63,7 +63,7 @@ jobs:
               assert.equal(errors.length,0,errors.join('\\n'));
               await page.close();
               const visual=await browser.newPage({viewport,reducedMotion:'no-preference'});
-              await visual.route('https://yoshiharumatsumoto-newtral.github.io/talks/?sent=1',route=>route.fulfill({status:302,headers:{location:root+'?sent=1'}}));
+              await visual.route(root+'thanks.html',async route=>{const response=await route.fetch();const html=(await response.text()).replace('https://yoshiharumatsumoto-newtral.github.io/talks/?sent=1',root+'?sent=1');await route.fulfill({response,body:html});});
               await visual.goto(root+'thanks.html');
               await visual.getByRole('dialog',{name:'ご相談を受け付けました。'}).waitFor();
               await visual.screenshot({path:'gallery-modal-'+engine.name()+'-'+viewport.width+'.png'});

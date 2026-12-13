@@ -583,7 +583,7 @@ function frame(now){
     const want=(c.hover&&Math.abs(r)>.5)?1:0; c.lift+=(want-c.lift)*(reduce?1:(1-Math.exp(-12*dt)));
     // Keep the active slide at full size and tuck the waiting slides behind it.
     const sc=scl(u)*(1-.09*(1-o)), k=1/sc;
-    const spread=innerWidth<768 ? 1 : .80;
+    const spread=innerWidth<768 ? .62 : .80;
     const z=P*(1-k)+o*H*.18, x=xsc(u)*k*spread, y=(H*.5*(1-sc)*.5+o*H*.01-c.lift*H*.06)*k;
     const ry=-Math.sign(u)*Math.min(1,Math.abs(u)/U)*42*(1-o)+tiltY*o, rx=tiltX*o;
     c.el.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;

@@ -819,9 +819,13 @@ if(!reduce && !preview && !location.hash && !new URLSearchParams(location.search
 <script>
 if(new URLSearchParams(location.search).get('sent')==='1'){
  const url=new URL(location.href);url.searchParams.delete('sent');history.replaceState(history.state,'',url.pathname+url.search+url.hash);
- const notice=document.createElement('div');notice.setAttribute('role','status');notice.textContent='ご相談を受け付けました。ありがとうございます。';
- notice.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:1000;background:#121212;color:#D7FC4E;padding:16px 24px;text-align:center;font-size:14px;max-width:calc(100% - 32px);width:max-content;box-shadow:0 4px 20px #0003';
- document.body.appendChild(notice);setTimeout(()=>notice.remove(),6000);
+ const notice=document.createElement('dialog');
+ notice.setAttribute('aria-labelledby','sent-title');
+ notice.style.cssText='border:0;background:#121212;color:#F2F1EC;padding:clamp(24px,5vw,48px);text-align:center;width:min(440px,calc(100% - 32px));max-width:100%;box-sizing:border-box;box-shadow:0 12px 60px #0004';
+ const style=document.createElement('style');style.textContent='dialog.sent-notice::backdrop{background:rgba(18,18,18,.45)}';document.head.appendChild(style);
+ notice.className='sent-notice';
+ notice.innerHTML='<h2 id="sent-title" style="font-size:clamp(20px,4vw,28px);line-height:1.5;color:#D7FC4E;margin:0 0 16px">ご相談を受け付けました。</h2><p style="font-size:14px;line-height:1.8;margin:0 0 28px">内容を確認のうえ、ご連絡します。</p><form method="dialog"><button autofocus style="background:transparent;color:#D7FC4E;border:1px solid #D7FC4E;padding:12px 32px;cursor:pointer;font:inherit">閉じる</button></form>';
+ document.body.appendChild(notice);notice.addEventListener('close',()=>notice.remove(),{once:true});notice.showModal();
 }
 </script>
 </body>

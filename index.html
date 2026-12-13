@@ -302,6 +302,22 @@ html{scroll-padding-top:var(--bar)}
 .tl{bottom:clamp(42px,calc(8svh - 25px),64px)}
 .hint,.scrolldown{bottom:clamp(12px,calc(4svh - 18px),24px)}
 }
+
+@media(max-width:767px){
+:root{--H:min(39.6vw,23svh);--cy:46%}
+.hero{min-height:670px}
+.hero .arrow{width:44px;height:44px;top:calc(var(--cy) + var(--H)/2 + 52px);background:transparent;box-shadow:none;border:1px solid #17171356}
+.hero .arrow.p{left:3vw}.hero .arrow.n{right:3vw;left:auto}
+.hero .caption{width:calc(94vw - 96px);top:calc(var(--cy) + var(--H)/2 + 34px);gap:7px}
+.caption .mask{width:100%;min-width:0}
+.caption .mask span:not(.sep){white-space:normal}
+.caption .c-title{font-size:clamp(16px,4.7vw,22px);line-height:1.38}
+.caption .c-sub{letter-spacing:.025em;font-size:11px}
+.caption .slash{display:none}.caption .duration{display:block;margin:4px 0 0;font-size:12px}
+.hero .catch{top:calc(var(--cy) - var(--H)/2 - 5svh)}
+.play{scale:.82}
+}
+@media(max-width:767px) and (max-height:735px){.hero .catch{top:calc(var(--cy) - var(--H)/2 - 24px)}}
 </style>
 </head>
 <body>
@@ -478,7 +494,7 @@ let H,W,U,STEP,EXTRA,XS=[],P=1400;
 function measure(){
   const probe=document.createElement('div'); probe.style.cssText='position:absolute;height:var(--H);visibility:hidden';
   hero.appendChild(probe); H=probe.getBoundingClientRect().height; probe.remove();
-  W=H*16/9; STEP=W*(innerWidth<768?.34:.30); EXTRA=W*.42; U=W*(innerWidth<768?1.1:1.5);
+  W=H*16/9; STEP=W*(innerWidth<768?.34:.30); EXTRA=W*(innerWidth<768?.32:.42); U=W*(innerWidth<768?1.1:1.5);
   stage.style.setProperty('--Hp',H+'px'); stage.style.setProperty('--W',W+'px');
   XS=[]; let acc=0; for(let u=0;u<=3*U+4;u+=2){ XS.push(acc); acc+=2/(1+Math.pow(u/U,1.5)); }
 }
@@ -528,7 +544,7 @@ function swap(id,html,dir){
 }
 function heading(t,title){
   const duration=t.format.split('／')[1];
-  return esc(title)+(duration?'<small class="duration"> / '+esc(duration)+'</small>':'');
+  return esc(title)+(duration?'<small class="duration"><i class="slash" style="font-style:normal"> / </i>'+esc(duration)+'</small>':'');
 }
 function setTalk(ti,dir){
   const t=TALKS[ti];
@@ -699,6 +715,44 @@ document.getElementById('prev').addEventListener('click',touch); document.getEle
 })(performance.now());
 
 if(preview) requestAnimationFrame(()=>{openDetail();});
+
+// Fan out the deck once, after the carousel has positioned its cards.
+if(!reduce && !preview && !location.hash && Element.prototype.animate){
+  const opening=[], events=['pointerdown','wheel','keydown','resize','scroll'];
+  let stopped=false;
+  function finishOpening(){
+    stopped=true;
+    opening.forEach(a=>a.cancel());
+    events.forEach(e=>window.removeEventListener(e,finishOpening));
+  }
+  events.forEach(e=>window.addEventListener(e,finishOpening,{passive:true}));
+  requestAnimationFrame(()=>{
+    if(stopped || scrollY || detailOpen) return finishOpening();
+    const animate=(el,frames,delay,duration)=>opening.push(el.animate(frames,{
+      delay,duration,easing:'cubic-bezier(.22,.75,.2,1)',fill:'backwards'
+    }));
+    const fade=(q,d)=>document.querySelectorAll(q).forEach(el=>animate(el,[
+      {opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}
+    ],d,520));
+    fade('.floor',100);
+    fade('.catch',640);
+    fade('.caption,.arrow,.play',1450);
+    fade('.hint,.scrolldown,.marquee',1650);
+    animate(tl,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 -20px 0 -20px)'}],1050,900);
+    for(const c of cards){
+      if(c.el.style.visibility!=='visible') continue;
+      const r=rel(c.v,s), a=Math.abs(r);
+      const stack={transform:`translate3d(${r*3}px,${3*a}px,${-a*28}px) rotateZ(${-r*3.6}deg) scale(.89)`,opacity:1};
+      animate(c.el,[
+        {transform:`translate3d(${r*5}px,70px,${-200-a*40}px) rotateZ(${-r*7}deg) scale(.75)`,opacity:0},
+        {...stack,offset:.32},{...stack,offset:.45},
+        {transform:c.el.style.transform,opacity:1}
+      ],Math.min(a,5)*34,1550);
+    }
+    nextAt=performance.now()+2300+AUTO_MS;
+    setTimeout(finishOpening,2300);
+  });
+}
 </script>
 </body>
 </html>

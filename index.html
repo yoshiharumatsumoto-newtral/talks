@@ -541,7 +541,12 @@ for(let v=0;v<L;v++){
   el.addEventListener('pointerleave',()=>cards[v].hover=false);
 }
 
-const preview=TALKS.find(t=>t.id===new URLSearchParams(location.search).get('view'));
+const ROOT='/talks/';
+const SLUGS={machi:'2025-08-dialogue',sss:'2025-10-business',nice:'2025-12-rebranding',cci:'2026-01-ai-matsumoto',seiro:'2026-02-ai-seiro',aichi:'2026-11-community',dojo:'2026-12-mvp-lp'};
+const talkPath=t=>ROOT+SLUGS[t.id]+'/';
+const routeTalk=()=>TALKS.find(t=>location.pathname.replace(/index\.html$/,'').replace(/\/$/,'')===talkPath(t).replace(/\/$/,'')||t.id===new URLSearchParams(location.search).get('view'));
+const preview=routeTalk();
+let routeSync=false, closing=false;
 const startIdx=TALKS.findIndex(t=>t.id===(preview?.id || 'dojo'));
 let s=N*Math.floor(COPIES/2)+startIdx, T=s, dragging=false, dragMoved=false, tiltX=0,tiltY=0, mx=innerWidth/2,my=innerHeight/2, activeItem=-1, activeTalk=-1, detailOpen=false, dotPos=null;
 
@@ -682,6 +687,7 @@ function showSlide(it,delay){ art.innerHTML=slideSVG(it); if(delay){ setTimeout(
 function openDetail(){
   if(detailOpen) return; T=Math.round(T); s=T;
   const it=ITEMS[((Math.round(T)%N)+N)%N], t=TALKS[it.ti]; detailOpen=true;
+  if(!routeSync && location.pathname!==talkPath(t)) history.pushState({talk:t.id,fromShelf:true},'',talkPath(t));
   const st=t.stats.map(([n,u,l])=>`<div><b>${u==="回"?"<small>第</small>":""}${n}<small>${u}</small></b><span>${esc(l)}</span></div>`).join('');
   const lines=[
     `<span class="d-sub lbl">${esc(t.hostFull)}</span>`,
@@ -695,7 +701,7 @@ function openDetail(){
     ...(t.episode?[`<div class="d-episode"><b class="lbl">EPISODE</b><p>${esc(t.episode)}</p></div>`]:[]),
     ...(t.notes?[`<div class="d-notes"><b class="lbl">READ ON NOTE ― 講演をもとにした${t.notes.length>1?`連載（全${t.notes.length}回）`:'記事'}</b>${t.notes.map(([n,ti,u])=>`<a href="${u}" target="_blank" rel="noopener"><span>${n==='—'?'NOTE':'#'+n}</span>${esc(ti)}<i>↗</i></a>`).join('')}</div>`]:[]),
     ...(t.sheets?[`<div class="d-sheets">${t.sheets.map(w=>`<a class="sheet" href="${w.pdf}" target="_blank" rel="noopener"><img src="${w.img}" alt="${esc(w.label)}" loading="lazy"><div><b>WORKSHEET ↗</b><span>${esc(w.label)}</span><small>PDFを開く</small></div></a>`).join('')}</div>`]:[]),
-    `<div class="d-btns"><a class="btn fill lbl" href="#contact" data-close data-talk="${t.id}">この事例をもとに相談する ↘</a>${t.link?`<a class="btn lbl" href="${t.link}" target="_blank" rel="noopener">スライドを開く ↗</a>`:''}</div>`
+    `<div class="d-btns"><a class="btn fill lbl" href="#contact" data-close data-talk="${t.id}">この事例をもとに相談する ↘</a><button type="button" class="btn lbl" data-share="${t.id}">URLをコピー</button>${t.link?`<a class="btn lbl" href="${t.link}" target="_blank" rel="noopener">スライドを開く ↗</a>`:''}</div>`
   ];
   detail.querySelector('.detail-nav a').dataset.talk=t.id;
   dLeft.innerHTML=lines.map(l=>`<div class="mask">${l}</div>`).join('');
@@ -712,14 +718,21 @@ function openDetail(){
   document.getElementById('dClose').focus({preventScroll:true});
 }
 function closeDetail(){
-  if(!detailOpen) return;
+  if(!detailOpen||closing) return;
+  closing=true;
+  if(!routeSync) history.replaceState(null,'',ROOT);
   const f=activeFace(); const rc=f?f.getBoundingClientRect():coverRect;
   const to=`inset(${rc.top}px ${innerWidth-rc.right}px ${innerHeight-rc.bottom}px ${rc.left}px round 6px)`;
   detail.scrollTop=0;
   detail.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:to}],{duration:reduce?1:850,easing:'cubic-bezier(.76,0,.18,1)',fill:'both'}).onfinish=()=>{
-    detail.classList.remove('on'); detail.getAnimations().forEach(a=>a.cancel()); detailOpen=false; document.body.style.overflow=''; cancelAnimationFrame(inkRaf); };
+    detail.classList.remove('on'); detail.getAnimations().forEach(a=>a.cancel()); detailOpen=false; closing=false; document.body.style.overflow=''; cancelAnimationFrame(inkRaf); if(routeTalk()) syncRoute(); };
 }
-document.getElementById('dClose').onclick=closeDetail;
+document.getElementById('dClose').onclick=()=>{if(history.state?.fromShelf) history.back(); else closeDetail();};
+detail.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-share]'); if(!b)return;
+  const url=location.origin+talkPath(TALKS.find(t=>t.id===b.dataset.share));
+  try{await navigator.clipboard.writeText(url);b.textContent='コピーしました';}catch{window.prompt('URLをコピーしてください',url);}
+});
 const refBox=document.querySelector('.chosen'), refInput=document.querySelector('input[name="参考にしたい実績"]');
 function chooseTalk(t){
   refInput.disabled=refBox.hidden=!t;
@@ -750,7 +763,18 @@ document.getElementById('prev').addEventListener('click',touch); document.getEle
   requestAnimationFrame(autoLoop);
 })(performance.now());
 
-if(preview) requestAnimationFrame(()=>{openDetail();});
+function syncRoute(){
+  if(closing) return;
+  const t=routeTalk();
+  routeSync=true;
+  if(t){
+    if(detailOpen){ if(TALKS[ITEMS[((Math.round(T)%N)+N)%N].ti]!==t) closeDetail(); }
+    else { goTalk(TALKS.indexOf(t)); s=T; openDetail(); }
+  } else if(detailOpen) closeDetail();
+  routeSync=false;
+}
+addEventListener('popstate',syncRoute);
+if(preview) requestAnimationFrame(()=>{syncRoute();});
 
 // Fan out the deck once, after the carousel has positioned its cards.
 if(!reduce && !preview && !location.hash && Element.prototype.animate){

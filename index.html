@@ -588,14 +588,15 @@ function frame(now){
   const tY=onCover?(mx-innerWidth/2)/(.5*W)*6:(mx-innerWidth/2)/innerWidth*3, tX=onCover?-(my-cyPx)/(H/2)*5:0;
   const e7=1-Math.exp(-7*dt); tiltY+=(tY-tiltY)*e7; tiltX+=(tX-tiltX)*e7;
   shelf.style.cursor=dragging?'grabbing':(onCover?'pointer':'grab');
+  const mobileDeck=innerWidth<768;
   for(const c of cards){
     const r=rel(c.v,s), o=sstep(Math.max(0,1-Math.abs(r))), u=F(r);
     if(Math.abs(u)>U*2.1){ c.el.style.visibility='hidden'; continue; }
     c.el.style.visibility='visible';
     const want=(c.hover&&Math.abs(r)>.5)?1:0; c.lift+=(want-c.lift)*(reduce?1:(1-Math.exp(-12*dt)));
     // Keep the active slide at full size and tuck the waiting slides behind it.
-    const sc=scl(u)*(1-.09*(1-o)), k=1/sc;
-    const spread=innerWidth<768 ? .62 : .80;
+    const sc=scl(u)*(1-.09*(1-o))*(mobileDeck ? .95+.10*o : 1), k=1/sc;
+    const spread=mobileDeck ? .59 : .80;
     const z=P*(1-k)+o*H*.18, x=xsc(u)*k*spread, y=(H*.5*(1-sc)*.5+o*H*.01-c.lift*H*.06)*k;
     const ry=-Math.sign(u)*Math.min(1,Math.abs(u)/U)*42*(1-o)+tiltY*o, rx=tiltX*o;
     c.el.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
@@ -604,7 +605,8 @@ function frame(now){
     c.face.style.setProperty('--tag',o);
   }
   const ps=detailOpen?0:sstep(Math.max(0,1-Math.abs(T-s)*3));
-  play.style.left=(Math.min(innerWidth-48,innerWidth/2+W/2-30))+'px'; play.style.top=(cyPx-hero.getBoundingClientRect().top+H*.5-30)+'px';
+  const halfCover=mobileDeck ? .525 : .5;
+  play.style.left=(Math.min(innerWidth-48,innerWidth/2+W*halfCover-30))+'px'; play.style.top=(cyPx-hero.getBoundingClientRect().top+H*halfCover-30)+'px';
   play.style.transform=`scale(${ps})`;
   const tp=monthPos(TALKS[ITEMS[((Math.round(s)%N)+N)%N].ti]);
   if(dotPos===null||Math.abs(tp-dotPos)>.6) dotPos=tp; else dotPos+=(tp-dotPos)*(1-Math.exp(-8*dt));
